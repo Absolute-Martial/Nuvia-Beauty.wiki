@@ -1,0 +1,17 @@
+
+## Access
+
+- Admin requires application auth
+- Public Deployments should also require Cloudflare Access or equivalent
+- Admin should not be exposed through public storefront tunnels
+
+## Role boundaries
+
+- Admin can manage platform-level data
+- Vendor access belongs in the separate vendor dashboard
+- Customer accounts must not reach admin Route-Inventory
+
+## Secrets
+
+- Never expose API keys, payment secrets, YouCam keys, MinIO credentials,
+  Cloudflare tokens, or Flagsmith server keys in the admin bundle.
