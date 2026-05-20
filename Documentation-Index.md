@@ -32,7 +32,7 @@ Nuvia-Beauty/
 | `docs/Documentation-Index.md` | Main project documentation entry point. |
 | `docs/System-Architecture.md` | Current service System-Architecture, runtime boundaries, and Deployment topology. |
 | `docs/Service-Map.md` | Service-by-service responsibility map and communication model. |
-| `docs/Storage-System-Architecture.md` | Current and target Storage-System-Architecture direction, including S3-compatible and MinIO/AIStor planning. |
+| `docs/Storage-Architecture.md` | Current and target Storage-Architecture direction, including S3-compatible and MinIO/AIStor planning. |
 | `docs/Changelog.md` | Documentation and System-Architecture change log. |
 
 ## Documentation rule
@@ -62,5 +62,5 @@ Frontend Service-Map must use the backend API for protected operations. They mus
 Correct direction:
 
 ```text
-Browser frontend -> Laravel backend API -> MySQL / Redis / S3-compatible Storage-System-Architecture / external providers
+Browser frontend -> Laravel backend API -> MySQL / Redis / S3-compatible Storage-Architecture / external providers
 ```

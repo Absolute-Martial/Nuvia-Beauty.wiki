@@ -23,10 +23,10 @@ Documentation for the `backend-engine` service in the Nuvia Beauty `development`
 | `docs/tech-stack.md` | PHP, Laravel, Composer dependencies, Docker runtime, and installed extensions. |
 | `docs/features-processes.md` | Current backend responsibilities, service processes, and implementation boundaries. |
 | `docs/api-Route-Inventory.md` | Current API Route-Inventory and future API route conventions. |
-| `docs/data-flow-implementation.md` | Request, database, queue, Storage-System-Architecture, and provider data flows. |
+| `docs/data-flow-implementation.md` | Request, database, queue, Storage-Architecture, and provider data flows. |
 | `docs/database.md` | MySQL usage, migration rules, and data ownership. |
 | `docs/environment.md` | Current `.env.example`, Docker Compose env, and secret handling. |
-| `docs/Storage-System-Architecture.md` | Current filesystem disks and planned S3-compatible/MinIO AIStor direction. |
+| `docs/Storage-Architecture.md` | Current filesystem disks and planned S3-compatible/MinIO AIStor direction. |
 | `docs/queues-jobs.md` | Queue connection state, Redis queue direction, and job rules. |
 | `docs/Deployment.md` | Dockerfile behavior, Compose usage, runtime permissions, and Deployment notes. |
 | `docs/maintenance.md` | Maintenance rules, known gaps, and update checklist. |
@@ -38,7 +38,7 @@ Documentation for the `backend-engine` service in the Nuvia Beauty `development`
 Correct boundary:
 
 ```text
-Frontend apps -> backend-engine -> MySQL / Redis / Storage-System-Architecture / external providers
+Frontend apps -> backend-engine -> MySQL / Redis / Storage-Architecture / external providers
 ```
 
 Frontend apps must not connect directly to protected infrastructure.
@@ -51,8 +51,8 @@ Current backend responsibilities:
 - Database owner through MySQL.
 - Cache/session/queue integration point.
 - Commerce/business API foundation through the `marvel/shop` package.
-- Storage-System-Architecture abstraction through Laravel filesystem configuration.
-- Future protected boundary for S3-compatible Storage-System-Architecture, MinIO/AIStor, and external provider orchestration.
+- Storage-Architecture abstraction through Laravel filesystem configuration.
+- Future protected boundary for S3-compatible Storage-Architecture, MinIO/AIStor, and external provider orchestration.
 
 ## Current local runtime
 
