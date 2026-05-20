@@ -78,9 +78,9 @@ YOUCAM_API_BEARER_KEY=
 Current Stylefit/Zyro path variables:
 
 ```env
-STYLEFIT_SETTINGS_PATH=Storage-Architecture/app/private/zyro/settings/zyro.settings.json
-STYLEFIT_TRYON_SOURCE_PATH=Storage-Architecture/app/private/zyro/try-on/source-photos
-STYLEFIT_TRYON_RESULT_PATH=Storage-Architecture/app/private/zyro/try-on/results
+STYLEFIT_SETTINGS_PATH=Storage-System-Architecture/app/private/zyro/settings/zyro.settings.json
+STYLEFIT_TRYON_SOURCE_PATH=Storage-System-Architecture/app/private/zyro/try-on/source-photos
+STYLEFIT_TRYON_RESULT_PATH=Storage-System-Architecture/app/private/zyro/try-on/results
 ```
 
 Current feature flag variables:
@@ -211,14 +211,14 @@ Current `.env.example` and Docker Compose differ in several places:
 
 This is acceptable if intentional, but must be considered during debugging.
 
-## Planned S3-compatible Storage-Architecture variables
+## Planned S3-compatible Storage-System-Architecture variables
 
 Not implemented yet in `.env.example`.
 
 Recommended future variables:
 
 ```env
-Storage-Architecture_DRIVER=s3_compatible
+Storage-System-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_ENDPOINT=http://minio:9000
 S3_REGION=us-east-1
@@ -275,7 +275,7 @@ Update this file whenever:
 .env.example changes
 Docker Compose backend env changes
 new backend secret variables are introduced
-Storage-Architecture/provider variables are added
+Storage-System-Architecture/provider variables are added
 queue/cache/session drivers change
 frontend URL variables change
 ```

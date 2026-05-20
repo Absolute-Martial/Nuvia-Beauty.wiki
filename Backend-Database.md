@@ -128,7 +128,7 @@ shop_id
 owner_type
 owner_id
 asset_type
-Storage-Architecture_provider
+Storage-System-Architecture_provider
 disk_name
 bucket
 object_key
@@ -191,7 +191,7 @@ mark media discarded + queue delete job record
 Do not hold a database transaction open during long external calls:
 
 ```text
-object Storage-Architecture uploads
+object Storage-System-Architecture uploads
 provider API calls
 slow HTTP requests
 queue worker polling

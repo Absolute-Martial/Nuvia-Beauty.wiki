@@ -19,7 +19,7 @@ Nuvia Beauty is a multivendor AI beauty commerce platform with four runtime surf
   * [VPS Deployment](Deployment) — Step-by-step VPS hosting setup guide.
   * [Dokploy-Deployment Setup](Dokploy-Deployment) — Dokploy-Deployment continuous Deployment.
 * [Domain Model](4-System-Views__Domain-Model) — Core business entity mapping.
-* [Storage-Architecture System-Architecture](Storage-Architecture) — File uploads, S3 Storage-Architecture, and media handling specifications.
+* [Storage-System-Architecture System-Architecture](Storage-System-Architecture) — File uploads, S3 Storage-System-Architecture, and media handling specifications.
 * [Service Inventory](Service-Map) — Technical list of Laravel service integrations.
 * [Route Inventory](Route-Inventory) — Complete API endpoints mapping.
 

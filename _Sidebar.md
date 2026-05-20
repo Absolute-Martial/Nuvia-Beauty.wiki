@@ -16,7 +16,7 @@
   - [VPS Deployment](Deployment)
   - [Dokploy-Deployment Setup](Dokploy-Deployment)
 - [Domain Model](4-System-Views__Domain-Model)
-- [Storage-Architecture System-Architecture](Storage-Architecture)
+- [Storage-System-Architecture System-Architecture](Storage-System-Architecture)
 - [Service Inventory](Service-Map)
 - [Route Inventory](Route-Inventory)
 

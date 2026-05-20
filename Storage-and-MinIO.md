@@ -1,9 +1,9 @@
 
 ## Private paths
 
-- Settings JSON: `Storage-Architecture/app/private/zyro/settings/zyro.settings.json`
-- Source photos: `Storage-Architecture/app/private/zyro/try-on/source-photos`
-- Try-on results: `Storage-Architecture/app/private/zyro/try-on/results`
+- Settings JSON: `Storage-System-Architecture/app/private/zyro/settings/zyro.settings.json`
+- Source photos: `Storage-System-Architecture/app/private/zyro/try-on/source-photos`
+- Try-on results: `Storage-System-Architecture/app/private/zyro/try-on/results`
 
 ## Rules
 
@@ -11,5 +11,5 @@
 - Use UUID filenames
 - Validate MIME type and size
 - Serve private media through signed URLs or controlled API responses
-- Never expose Storage-Architecture credentials to frontend apps
+- Never expose Storage-System-Architecture credentials to frontend apps
 
