@@ -30,7 +30,7 @@ Core variables are defined in `vendor-portal/.env`:
 | --- | --- |
 | `NEXT_PUBLIC_REST_API_ENDPOINT` | URL of the Backend Engine API (e.g. `http://localhost:8000/api`). |
 | `NEXT_PUBLIC_SHOP_URL` | Canonical URL of the customer-facing storefront. |
-| `NEXT_PUBLIC_AUTH_TOKEN_KEY` | Storage-Architecture key used for vendor auth tokens. |
+| `NEXT_PUBLIC_AUTH_TOKEN_KEY` | Storage-System-Architecture key used for vendor auth tokens. |
 | `NEXT_PUBLIC_DEFAULT_LANGUAGE` | Default locale code (e.g. `en`). |
 | `NEXT_PUBLIC_API_BROADCAST_DRIVER` | Broadcaster service driver (e.g. `pusher`). |
 | `NEXT_PUBLIC_PUSHER_APP_KEY` | Realtime messaging application keys. |

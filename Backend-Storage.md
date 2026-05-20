@@ -1,5 +1,5 @@
 
-Storage-Architecture documentation for `backend-engine` in the Nuvia Beauty `development` branch.
+Storage-System-Architecture documentation for `backend-engine` in the Nuvia Beauty `development` branch.
 
 ## Current status
 
@@ -25,8 +25,8 @@ FILESYSTEM_DISK=local
 
 | Disk | Driver | Root/bucket | Visibility | Status |
 |---|---|---|---|---|
-| `local` | `local` | `Storage-Architecture_path('app')` | Private by convention | Current |
-| `public` | `local` | `Storage-Architecture_path('app/public')` | Public | Current |
+| `local` | `local` | `Storage-System-Architecture_path('app')` | Private by convention | Current |
+| `public` | `local` | `Storage-System-Architecture_path('app/public')` | Public | Current |
 | `s3` | `s3` | `AWS_BUCKET` | Public | Current, generic/public-oriented |
 
 Current `s3` disk variables:
@@ -52,26 +52,26 @@ The backend includes:
 
 This enables Laravel filesystem support for AWS S3 and S3-compatible providers when disks are configured.
 
-## Current Storage-Architecture paths
+## Current Storage-System-Architecture paths
 
 `backend-engine/.env.example` currently includes local path-style variables:
 
 ```env
-STYLEFIT_SETTINGS_PATH=Storage-Architecture/app/private/zyro/settings/zyro.settings.json
-STYLEFIT_TRYON_SOURCE_PATH=Storage-Architecture/app/private/zyro/try-on/source-photos
-STYLEFIT_TRYON_RESULT_PATH=Storage-Architecture/app/private/zyro/try-on/results
+STYLEFIT_SETTINGS_PATH=Storage-System-Architecture/app/private/zyro/settings/zyro.settings.json
+STYLEFIT_TRYON_SOURCE_PATH=Storage-System-Architecture/app/private/zyro/try-on/source-photos
+STYLEFIT_TRYON_RESULT_PATH=Storage-System-Architecture/app/private/zyro/try-on/results
 ```
 
-These are current configuration paths. They are not S3-compatible Storage-Architecture abstractions yet.
+These are current configuration paths. They are not S3-compatible Storage-System-Architecture abstractions yet.
 
-## Planned Storage-Architecture direction
+## Planned Storage-System-Architecture direction
 
 Not implemented yet.
 
-Target Storage-Architecture contract:
+Target Storage-System-Architecture contract:
 
 ```text
-Application contract: S3-compatible object Storage-Architecture
+Application contract: S3-compatible object Storage-System-Architecture
 Preferred self-hosted provider: MinIO AIStor
 Alternative provider: AWS S3 or compatible provider
 ```
@@ -81,7 +81,7 @@ The application should not hardcode MinIO-only logic in controllers or business 
 Correct direction:
 
 ```text
-Controller -> Storage-Architecture service -> Laravel disk -> configured S3-compatible endpoint
+Controller -> Storage-System-Architecture service -> Laravel disk -> configured S3-compatible endpoint
 ```
 
 Incorrect direction:
@@ -117,7 +117,7 @@ Not implemented yet.
 Recommended backend variables:
 
 ```env
-Storage-Architecture_DRIVER=s3_compatible
+Storage-System-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_ENDPOINT=http://minio:9000
 S3_REGION=us-east-1
@@ -170,7 +170,7 @@ Not implemented yet.
 3. Backend checks MIME type, size, and ownership/session context.
 4. Backend creates pending media metadata.
 5. Backend returns a short-lived presigned PUT URL.
-6. Browser uploads directly to S3-compatible Storage-Architecture.
+6. Browser uploads directly to S3-compatible Storage-System-Architecture.
 7. Frontend confirms upload with backend.
 8. Backend verifies object exists and marks media confirmed.
 ```
@@ -194,7 +194,7 @@ Not implemented yet.
 Recommended structure:
 
 ```text
-app/Domains/Storage-Architecture/
+app/Domains/Storage-System-Architecture/
 ├── Controllers/
 ├── DTO/
 ├── Jobs/
@@ -202,10 +202,10 @@ app/Domains/Storage-Architecture/
 └── Service-Map/
 ```
 
-Alternative for beauty-specific Storage-Architecture:
+Alternative for beauty-specific Storage-System-Architecture:
 
 ```text
-app/Domains/Beauty/Storage-Architecture/
+app/Domains/Beauty/Storage-System-Architecture/
 ├── Controllers/
 ├── DTO/
 ├── Jobs/
@@ -259,10 +259,10 @@ Update this file when:
 
 ```text
 config/filesystems.php changes
-.env.example Storage-Architecture variables change
+.env.example Storage-System-Architecture variables change
 Docker Compose adds MinIO/AIStor
 new media tables are added
-Storage-Architecture endpoints are added
+Storage-System-Architecture endpoints are added
 frontend upload flow changes
 retention/lifecycle policy changes
 ```
