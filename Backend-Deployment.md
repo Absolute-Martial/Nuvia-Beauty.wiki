@@ -69,8 +69,8 @@ Current Dockerfile flow:
 5. Copy packages directory.
 6. Run composer install --no-interaction --no-progress --prefer-dist --optimize-autoloader --no-scripts.
 7. Copy backend source.
-8. Create Laravel cache and Storage-Architecture directories.
-9. Apply write permissions to bootstrap/cache and Storage-Architecture.
+8. Create Laravel cache and Storage-System-Architecture directories.
+9. Apply write permissions to bootstrap/cache and Storage-System-Architecture.
 10. Run php artisan package:discover --ansi.
 11. Expose port 8000.
 12. Start php artisan serve.
@@ -179,16 +179,16 @@ ADMIN_URL=https://admin.example.com
 VENDOR_URL=https://vendor.example.com
 ```
 
-## Storage-Architecture permissions
+## Storage-System-Architecture permissions
 
 The Dockerfile creates and grants write permission to:
 
 ```text
 bootstrap/cache
-Storage-Architecture/framework/cache/data
-Storage-Architecture/framework/sessions
-Storage-Architecture/framework/views
-Storage-Architecture/logs
+Storage-System-Architecture/framework/cache/data
+Storage-System-Architecture/framework/sessions
+Storage-System-Architecture/framework/views
+Storage-System-Architecture/logs
 ```
 
 These directories must remain writable by the runtime user/group.
@@ -233,7 +233,7 @@ php artisan queue:work redis --sleep=3 --tries=3 --timeout=120
 
 Do not set `QUEUE_CONNECTION=redis` in a production workflow without ensuring a worker process is running.
 
-## S3-compatible Storage-Architecture Deployment
+## S3-compatible Storage-System-Architecture Deployment
 
 Current status:
 
@@ -249,7 +249,7 @@ Planned production direction:
 backend-engine -> S3-compatible endpoint -> MinIO AIStor / AWS S3 / compatible object store
 ```
 
-Storage-Architecture credentials must be backend-only.
+Storage-System-Architecture credentials must be backend-only.
 
 ## Reverse proxy expectation
 
@@ -272,13 +272,13 @@ Set APP_KEY.
 Set APP_ENV and APP_DEBUG correctly.
 Set DB credentials.
 Set Redis settings if using Redis cache/session/queue.
-Verify Storage-Architecture settings.
+Verify Storage-System-Architecture settings.
 Verify provider secrets are backend-only.
 Run composer install/build image.
 Run migrations.
 Clear/rebuild Laravel caches.
 Confirm /api endpoint availability.
-Check Storage-Architecture/logs is writable.
+Check Storage-System-Architecture/logs is writable.
 Confirm queue worker exists if QUEUE_CONNECTION is not sync.
 ```
 
@@ -293,6 +293,6 @@ ports change
 runtime image changes
 Deployment command changes
 queue worker service is added
-Storage-Architecture service is added
+Storage-System-Architecture service is added
 required environment variables change
 ```
