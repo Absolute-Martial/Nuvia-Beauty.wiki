@@ -7,5 +7,5 @@ This file tracks System-Architecture, implementation, and documentation changes 
 - Added `docs/Documentation-Index.md` as root entry point.
 - Initial documentation includes service directories, runtime, tech stack, ports, and workspace info.
 - Documented Dockerfile environment, Next.js configs, and image domain allowlists.
-- Added future guidance for Storage-Architecture System-Architecture (S3-compatible/MinIO/AIStor) and backend API-mediated media flow.
+- Added future guidance for Storage-System-Architecture System-Architecture (S3-compatible/MinIO/AIStor) and backend API-mediated media flow.
 - Removed old `SERVICE.md` from `admin-panel` and migrated content to structured docs format.
