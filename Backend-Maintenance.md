@@ -3,7 +3,7 @@ Maintenance documentation for `backend-engine` in the Nuvia Beauty `development`
 
 ## Purpose
 
-This file defines the backend maintenance rules for dependency updates, configuration changes, route changes, database changes, Storage-System-Architecture work, queue work, and documentation updates.
+This file defines the backend maintenance rules for dependency updates, configuration changes, route changes, database changes, Storage-Architecture work, queue work, and documentation updates.
 
 ## Current backend baseline
 
@@ -31,7 +31,7 @@ Every backend change must update the matching documentation file in the same com
 | Environment variable change | `docs/environment.md` |
 | Route change | `docs/api-Route-Inventory.md` |
 | Database migration/schema change | `docs/database.md` |
-| Storage-System-Architecture config/flow change | `docs/Storage-System-Architecture.md` |
+| Storage-Architecture config/flow change | `docs/Storage-Architecture.md` |
 | Queue/job/worker change | `docs/queues-jobs.md` |
 | Request/data flow change | `docs/data-flow-implementation.md` |
 | Feature responsibility change | `docs/features-processes.md` |
@@ -108,7 +108,7 @@ Verify rollback or forward-fix path.
 Confirm dependent frontend/API behavior.
 ```
 
-## Storage-System-Architecture maintenance
+## Storage-Architecture maintenance
 
 Current status:
 
@@ -118,25 +118,25 @@ config/filesystems.php has local, public, and one public-oriented s3 disk.
 Dedicated S3-compatible private disks are planned but not implemented yet.
 ```
 
-Storage-System-Architecture maintenance rules:
+Storage-Architecture maintenance rules:
 
 ```text
-Do not expose Storage-System-Architecture credentials to frontend apps.
-Do not place Storage-System-Architecture secrets in NEXT_PUBLIC_* variables.
+Do not expose Storage-Architecture credentials to frontend apps.
+Do not place Storage-Architecture secrets in NEXT_PUBLIC_* variables.
 Do not store raw file bytes in MySQL.
 Do not use original filenames as trusted object identity.
 Do not make private beauty/user media public.
 Use backend authorization before private media access.
 ```
 
-When S3-compatible Storage-System-Architecture is implemented, update:
+When S3-compatible Storage-Architecture is implemented, update:
 
 ```text
 backend-engine/config/filesystems.php
 backend-engine/.env.example
-backend-engine/docs/Storage-System-Architecture.md
+backend-engine/docs/Storage-Architecture.md
 backend-engine/docs/environment.md
-root docs/Storage-System-Architecture.md
+root docs/Storage-Architecture.md
 ```
 
 ## Queue maintenance
@@ -154,7 +154,7 @@ Queue maintenance rules:
 
 ```text
 Do not enable redis queue in Deployment without a worker process.
-Long provider/Storage-System-Architecture operations should run as jobs, not request lifecycle work.
+Long provider/Storage-Architecture operations should run as jobs, not request lifecycle work.
 Jobs should be idempotent and retry-safe.
 Jobs must not log secrets or full signed URLs.
 ```
@@ -285,19 +285,19 @@ backend-engine/docs/api-Route-Inventory.md
 backend-engine/docs/data-flow-implementation.md
 backend-engine/docs/database.md
 backend-engine/docs/environment.md
-backend-engine/docs/Storage-System-Architecture.md
+backend-engine/docs/Storage-Architecture.md
 backend-engine/docs/queues-jobs.md
 backend-engine/docs/Deployment.md
 backend-engine/docs/maintenance.md
 root docs/System-Architecture.md
 root docs/Service-Map.md
-root docs/Storage-System-Architecture.md
+root docs/Storage-Architecture.md
 root docs/Changelog.md
 ```
 
 ## Changelog rule
 
-For System-Architecture, Storage-System-Architecture, Deployment, API, or database changes, add an entry to:
+For System-Architecture, Storage-Architecture, Deployment, API, or database changes, add an entry to:
 
 ```text
 docs/Changelog.md

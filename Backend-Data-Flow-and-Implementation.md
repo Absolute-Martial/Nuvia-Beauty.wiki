@@ -20,7 +20,7 @@ The backend is the protected integration boundary for the platform.
 Correct boundary:
 
 ```text
-Frontend apps -> backend-engine -> MySQL / Redis / Storage-System-Architecture / external providers
+Frontend apps -> backend-engine -> MySQL / Redis / Storage-Architecture / external providers
 ```
 
 Incorrect boundary:
@@ -63,11 +63,11 @@ HTTP request
   -> form request / validation
   -> policy or authorization service
   -> domain service
-  -> model/repository/Storage-System-Architecture/provider layer
+  -> model/repository/Storage-Architecture/provider layer
   -> resource/DTO response
 ```
 
-Controllers should coordinate only. They should not directly contain Storage-System-Architecture, provider, quota, or complex database workflows.
+Controllers should coordinate only. They should not directly contain Storage-Architecture, provider, quota, or complex database workflows.
 
 ## Database data flow
 
@@ -135,7 +135,7 @@ API request
   -> frontend polls or receives status
 ```
 
-## Current Storage-System-Architecture flow
+## Current Storage-Architecture flow
 
 Current Laravel filesystem disks:
 
@@ -151,7 +151,7 @@ Current default disk:
 FILESYSTEM_DISK=local
 ```
 
-Current direct Storage-System-Architecture status:
+Current direct Storage-Architecture status:
 
 - Local disk is the default in `.env.example`.
 - A public-oriented `s3` disk exists.
@@ -167,11 +167,11 @@ Target flow:
 
 ```text
 Frontend selects file
-  -> POST /api/v1/Storage-System-Architecture/upload-slots
+  -> POST /api/v1/Storage-Architecture/upload-slots
   -> backend validates auth, purpose, MIME type, size, owner/session
   -> backend creates pending media metadata
   -> backend returns short-lived presigned PUT URL
-  -> browser PUTs directly to S3-compatible Storage-System-Architecture
+  -> browser PUTs directly to S3-compatible Storage-Architecture
   -> frontend POSTs confirm endpoint
   -> backend HEADs object and verifies metadata
   -> backend marks media confirmed
@@ -234,7 +234,7 @@ Correct provider flow:
 ```text
 Frontend action
   -> backend route
-  -> backend validates quota/Storage-System-Architecture/session
+  -> backend validates quota/Storage-Architecture/session
   -> backend job/service calls provider
   -> provider result returned to backend
   -> backend normalizes result
@@ -318,7 +318,7 @@ Service-Map:
 
 ```text
 business rules
-Storage-System-Architecture orchestration
+Storage-Architecture orchestration
 provider orchestration
 quota rules
 database transactions
@@ -362,12 +362,12 @@ store provider result + update task status
 mark media discarded + queue deletion record
 ```
 
-Avoid holding a DB transaction open during external provider calls or object Storage-System-Architecture uploads.
+Avoid holding a DB transaction open during external provider calls or object Storage-Architecture uploads.
 
 ## Current known gaps
 
 ```text
-No dedicated domain module for Storage-System-Architecture yet.
+No dedicated domain module for Storage-Architecture yet.
 No upload-slot API yet.
 No media metadata table yet.
 No explicit queue worker Compose service yet.
@@ -381,7 +381,7 @@ Update this file when any of these change:
 
 ```text
 route flow
-Storage-System-Architecture flow
+Storage-Architecture flow
 provider flow
 queue/job flow
 database ownership

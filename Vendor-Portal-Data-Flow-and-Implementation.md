@@ -29,7 +29,7 @@ Vendor UI action
 | Charts | ApexCharts, react-apexcharts |
 | i18n | next-i18next, i18next, react-i18next |
 
-## Planned Storage-System-Architecture/media flow
+## Planned Storage-Architecture/media flow
 
 Not implemented yet.
 
