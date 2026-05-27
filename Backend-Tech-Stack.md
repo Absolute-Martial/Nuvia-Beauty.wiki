@@ -139,8 +139,8 @@ Current Dockerfile process:
 5. Copy packages directory.
 6. Run composer install with no scripts.
 7. Copy backend source code.
-8. Create Laravel cache/Storage-Architecture directories.
-9. Set Storage-Architecture/cache permissions.
+8. Create Laravel cache/Storage-System-Architecture directories.
+9. Set Storage-System-Architecture/cache permissions.
 10. Run php artisan package:discover.
 11. Expose port 8000.
 12. Start artisan serve.

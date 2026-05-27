@@ -32,7 +32,7 @@ Correct boundary:
 admin-panel -> backend-engine -> protected infrastructure
 ```
 
-The admin panel must not directly access MySQL, Redis, S3-compatible Storage-Architecture, MinIO/AIStor, or provider secrets.
+The admin panel must not directly access MySQL, Redis, S3-compatible Storage-System-Architecture, MinIO/AIStor, or provider secrets.
 
 ## Local commands
 

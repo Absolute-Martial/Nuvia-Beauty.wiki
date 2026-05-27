@@ -8,19 +8,19 @@
 | Branch | `development` |
 | Document type | High-Level Design (HLD) |
 | Audience | Product Managers, Lead Architects, Engineering Leads, Key Stakeholders |
-| Current baseline | Base app deployed; Phase 4 Storage-Architecture and beauty product intelligence planned next |
+| Current baseline | Base app deployed; Phase 4 Storage-System-Architecture and beauty product intelligence planned next |
 | Primary Service-Map | `backend-engine`, `storefront`, `admin-panel`, `vendor-portal` |
 
 ## 1. System Overview and Objectives
 
-Nuvia Beauty is a beauty-focused commerce platform built from a multi-service web application System-Architecture. The system currently consists of a Laravel backend, three Next.js frontend Service-Map, MySQL, Redis, and an S3-compatible Storage-Architecture direction using MinIO/AIStor as the preferred self-hosted provider.
+Nuvia Beauty is a beauty-focused commerce platform built from a multi-service web application System-Architecture. The system currently consists of a Laravel backend, three Next.js frontend Service-Map, MySQL, Redis, and an S3-compatible Storage-System-Architecture direction using MinIO/AIStor as the preferred self-hosted provider.
 
-The product direction is to move beyond generic ecommerce and support beauty-specific product confidence. The system will allow vendors to manage beauty products with structured attributes, customers to receive explainable product recommendations, and administrators to manage platform-level controls, mappings, Storage-Architecture, and operational visibility.
+The product direction is to move beyond generic ecommerce and support beauty-specific product confidence. The system will allow vendors to manage beauty products with structured attributes, customers to receive explainable product recommendations, and administrators to manage platform-level controls, mappings, Storage-System-Architecture, and operational visibility.
 
 ### 1.1 Primary Objectives
 
 1. Provide a working customer storefront, vendor portal, admin panel, and backend API.
-2. Add S3-compatible Storage-Architecture for public and private media.
+2. Add S3-compatible Storage-System-Architecture for public and private media.
 3. Support beauty-specific product attributes and mappings.
 4. Generate deterministic, explainable product recommendations.
 5. Prepare the platform for future AI/provider workflows such as skin analysis, try-on, and seller-assisted consultation.
@@ -32,7 +32,7 @@ The strategic objective is to establish Nuvia Beauty as a foundation for a beaut
 
 ```text
 Commerce works first.
-Storage-Architecture works safely.
+Storage-System-Architecture works safely.
 Beauty intelligence works explainably.
 AI/provider workflows are added only after the foundation is stable.
 ```
@@ -69,7 +69,7 @@ HTTPS/domain-routed deployed environment
 #### Phase 4 Functional Requirements
 
 ```text
-S3-compatible Storage-Architecture configuration
+S3-compatible Storage-System-Architecture configuration
 Public/private media separation
 Backend-issued upload slot flow
 Private signed download flow
@@ -104,7 +104,7 @@ Next.js vendor portal
 Laravel backend API
 MySQL database
 Redis cache/queue/session layer
-S3-compatible object Storage-Architecture
+S3-compatible object Storage-System-Architecture
 Public/private bucket strategy
 Beauty product intelligence layer
 Backend-controlled provider integration boundary
@@ -133,7 +133,7 @@ Frontend Service-Map are browser-facing clients. They must not directly own prot
 Correct pattern:
 
 ```text
-Frontend -> backend-engine -> MySQL / Redis / S3-compatible Storage-Architecture / external APIs
+Frontend -> backend-engine -> MySQL / Redis / S3-compatible Storage-System-Architecture / external APIs
 ```
 
 Incorrect pattern:
@@ -141,7 +141,7 @@ Incorrect pattern:
 ```text
 Frontend -> database
 Frontend -> Redis
-Frontend -> Storage-Architecture credentials
+Frontend -> Storage-System-Architecture credentials
 Frontend -> provider API keys
 ```
 
@@ -159,7 +159,7 @@ flowchart TD
 
     API --> DB[(MySQL)]
     API --> REDIS[(Redis)]
-    API --> OBJ[(S3-Compatible Object Storage-Architecture)]
+    API --> OBJ[(S3-Compatible Object Storage-System-Architecture)]
 
     OBJ --> PUB[Public Assets Bucket]
     OBJ --> PRIV1[Private Beauty Inputs Bucket]
@@ -200,7 +200,7 @@ Not responsible for:
 ```text
 Database access
 Provider API calls
-Storage-Architecture credential handling
+Storage-System-Architecture credential handling
 Private media authorization
 Authoritative recommendation scoring
 ```
@@ -220,7 +220,7 @@ Responsibilities:
 Admin UI
 Operational tables and forms
 Product/vendor management views
-Future provider/Storage-Architecture configuration visibility
+Future provider/Storage-System-Architecture configuration visibility
 Future failed task and quota views
 ```
 
@@ -259,7 +259,7 @@ API routing
 Authentication/authorization boundary
 Business logic
 Database access
-Storage-Architecture abstraction
+Storage-System-Architecture abstraction
 Media metadata
 Recommendation scoring
 External provider orchestration in future phase
@@ -295,12 +295,12 @@ Cache/session/queue backend depending on environment
 
 Current Docker Compose direction uses Redis for cache, queue, and session. `.env.example` still uses local development defaults for file/sync behavior.
 
-### 5.7 S3-Compatible Object Storage-Architecture
+### 5.7 S3-Compatible Object Storage-System-Architecture
 
 Role:
 
 ```text
-Object Storage-Architecture for public assets and private beauty/customer media
+Object Storage-System-Architecture for public assets and private beauty/customer media
 ```
 
 Preferred provider:
@@ -345,7 +345,7 @@ customer-visible product data
 admin/vendor product operations
 ```
 
-### 6.2 Storage-Architecture Module
+### 6.2 Storage-System-Architecture Module
 
 Primary owner:
 
@@ -359,7 +359,7 @@ Target interactions:
 Frontend requests upload slot
 Backend validates request
 Backend returns presigned upload URL
-Frontend uploads directly to object Storage-Architecture
+Frontend uploads directly to object Storage-System-Architecture
 Frontend confirms upload
 Backend stores metadata and controls future access
 ```
@@ -367,7 +367,7 @@ Backend stores metadata and controls future access
 Required Service-Map:
 
 ```text
-Storage-ArchitectureService
+Storage-System-ArchitectureService
 MediaAssetService
 MediaAssetPolicy
 DeleteExpiredMediaAssets job
@@ -471,13 +471,13 @@ sequenceDiagram
     FE-->>Browser: Render UI
 ```
 
-### 7.2 Storage-Architecture Upload Flow
+### 7.2 Storage-System-Architecture Upload Flow
 
 ```mermaid
 sequenceDiagram
     participant FE as Frontend
     participant API as Backend
-    participant S3 as S3-Compatible Storage-Architecture
+    participant S3 as S3-Compatible Storage-System-Architecture
     participant DB as MySQL
 
     FE->>API: Request upload slot
@@ -497,7 +497,7 @@ sequenceDiagram
 sequenceDiagram
     participant FE as Frontend
     participant API as Backend
-    participant S3 as S3-Compatible Storage-Architecture
+    participant S3 as S3-Compatible Storage-System-Architecture
 
     FE->>API: Request private media access
     API->>API: Check auth and ownership
@@ -561,8 +561,8 @@ Cloudflare / HTTPS routing
 Let's Encrypt certificates
 MySQL volume
 Redis volume
-S3-compatible Storage-Architecture endpoint
-MinIO/AIStor preferred Storage-Architecture provider
+S3-compatible Storage-System-Architecture endpoint
+MinIO/AIStor preferred Storage-System-Architecture provider
 ```
 
 ## 9. Scalability, Security, and Performance Considerations
@@ -577,7 +577,7 @@ backend API containers
 queue worker containers
 MySQL database service
 Redis service
-object Storage-Architecture service
+object Storage-System-Architecture service
 ```
 
 Future scaling actions:
@@ -586,7 +586,7 @@ Future scaling actions:
 add backend worker service
 move provider calls to queues
 use CDN for public media
-use object Storage-Architecture lifecycle rules
+use object Storage-System-Architecture lifecycle rules
 add database Documentation-Indexes for mapping/recommendation queries
 cache recommendation results where appropriate
 ```
@@ -597,7 +597,7 @@ Key rules:
 
 ```text
 No backend secrets in frontend variables.
-No Storage-Architecture credentials in browser bundles.
+No Storage-System-Architecture credentials in browser bundles.
 No provider keys in frontend code.
 Private media requires backend authorization.
 Signed URLs must be short-lived.
@@ -621,7 +621,7 @@ Recommended performance approach:
 
 ```text
 avoid provider calls in request lifecycle
-store metadata in MySQL, objects in S3-compatible Storage-Architecture
+store metadata in MySQL, objects in S3-compatible Storage-System-Architecture
 use Redis for queue/cache where appropriate
 Documentation-Index mapping tables by product and tags
 keep recommendation scoring deterministic for initial release
@@ -637,7 +637,7 @@ Let's Encrypt certificate provisioning
 Docker runtime
 MySQL
 Redis
-S3-compatible object Storage-Architecture
+S3-compatible object Storage-System-Architecture
 ```
 
 ### 10.2 Planned Provider Dependencies
@@ -653,14 +653,14 @@ Provider integration rules:
 ```text
 backend-only API keys
 provider calls through jobs/Service-Map
-normalized result Storage-Architecture
+normalized result Storage-System-Architecture
 frontend receives only safe backend-shaped responses
 demo fallback mode for testing
 ```
 
-### 10.3 Storage-Architecture API Dependency
+### 10.3 Storage-System-Architecture API Dependency
 
-The Storage-Architecture layer should depend on S3-compatible APIs through Laravel/Flysystem abstraction.
+The Storage-System-Architecture layer should depend on S3-compatible APIs through Laravel/Flysystem abstraction.
 
 Preferred implementation:
 
@@ -679,7 +679,7 @@ Laravel backend remains the protected authority.
 MinIO/AIStor or compatible S3 endpoint is available.
 MySQL and Redis are available through Compose/Deployment.
 Beauty product mappings can be introduced without breaking existing commerce flows.
-AI/provider integration will be added after Storage-Architecture and recommendation foundations are stable.
+AI/provider integration will be added after Storage-System-Architecture and recommendation foundations are stable.
 ```
 
 ### 11.2 Constraints
@@ -697,15 +697,15 @@ Do not make medical or clinical claims in recommendation output.
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Storage-Architecture misconfiguration | Upload/read failures | Use explicit disk configs and verify each bucket separately. |
+| Storage-System-Architecture misconfiguration | Upload/read failures | Use explicit disk configs and verify each bucket separately. |
 | Private media becomes public | High privacy/security risk | Separate buckets and test public access denial. |
 | Frontend secret exposure | High security risk | Keep secrets backend-only and inspect browser bundle/network. |
 | Recommendation output appears generic | Product value risk | Use structured beauty mappings, reasons, and warnings. |
-| Scope expands into AI too early | Delivery risk | Keep AI/provider workflows after Storage-Architecture and mapping foundations. |
+| Scope expands into AI too early | Delivery risk | Keep AI/provider workflows after Storage-System-Architecture and mapping foundations. |
 | Route conflicts with existing package Route-Inventory | Integration risk | Document final API contracts and inspect route list. |
 | Environment drift | Deployment risk | Maintain env docs and Deployment checklist. |
 | Docs drift from code | System-Architecture risk | Update docs in the same commit as behavior changes. |
-| Storage-Architecture provider lock-in | Portability risk | Code against S3-compatible abstraction, not hardcoded MinIO APIs. |
+| Storage-System-Architecture provider lock-in | Portability risk | Code against S3-compatible abstraction, not hardcoded MinIO APIs. |
 
 ## 13. Deployment and Environment Overview
 
@@ -807,7 +807,7 @@ multi-tenant shop domain support
 ```text
 [ ] Service boundaries are clear.
 [ ] Frontend Service-Map do not own protected operations.
-[ ] Backend owns data, Storage-Architecture, and provider boundaries.
+[ ] Backend owns data, Storage-System-Architecture, and provider boundaries.
 [ ] Public and private media are separated.
 [ ] Recommendation logic is deterministic and explainable.
 [ ] Current vs planned features are clearly labeled.
@@ -818,6 +818,6 @@ multi-tenant shop domain support
 
 ## 16. Conclusion
 
-The proposed System-Architecture positions Nuvia Beauty as a scalable beauty-commerce platform with a clear path from deployed base application to differentiated beauty intelligence. The immediate design priority is the stable foundation: S3-compatible Storage-Architecture, public/private media separation, beauty product mapping, and explainable recommendations.
+The proposed System-Architecture positions Nuvia Beauty as a scalable beauty-commerce platform with a clear path from deployed base application to differentiated beauty intelligence. The immediate design priority is the stable foundation: S3-compatible Storage-System-Architecture, public/private media separation, beauty product mapping, and explainable recommendations.
 
 Once these foundations are verified, the system can safely expand into customer beauty profiles, seller-assisted consultation, Perfect Corp/YouCam provider workflows, quota controls, and reusable personalized beauty guidance.
