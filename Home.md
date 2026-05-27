@@ -22,7 +22,7 @@ Start here:
 - Backend: PHP `8.3`, Laravel `13`
 - Frontend: Next.js `15.5.18`, React `19.2.6`
 - Package manager: Yarn classic `1.22.22`
-- Object Storage-System-Architecture: S3-compatible Storage-System-Architecture with MinIO/AIStor support
+- Object Storage-Architecture: S3-compatible Storage-Architecture with MinIO/AIStor support
 
 ## Working Rule
 

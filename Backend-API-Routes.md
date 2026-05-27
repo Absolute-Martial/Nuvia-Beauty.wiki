@@ -51,7 +51,7 @@ Current app-level `Route-Inventory/api.php` is minimal. It does not yet define:
 
 ```text
 /api/v1 Route-Inventory
-Storage-System-Architecture upload-slot Route-Inventory
+Storage-Architecture upload-slot Route-Inventory
 beauty media Route-Inventory
 provider orchestration Route-Inventory
 health Route-Inventory
@@ -74,14 +74,14 @@ Recommended pattern:
 Examples for future implementation:
 
 ```text
-/api/v1/Storage-System-Architecture/upload-slots
-/api/v1/Storage-System-Architecture/media/{mediaId}/confirm
-/api/v1/Storage-System-Architecture/media/{mediaId}/download-url
+/api/v1/Storage-Architecture/upload-slots
+/api/v1/Storage-Architecture/media/{mediaId}/confirm
+/api/v1/Storage-Architecture/media/{mediaId}/download-url
 /api/v1/beauty/sessions
 /api/v1/beauty/analysis/tasks/{taskId}/status
 /api/v1/beauty/profiles/{profileId}
 /api/v1/beauty/recommendations
-/api/v1/admin/Storage-System-Architecture/health
+/api/v1/admin/Storage-Architecture/health
 ```
 
 Do not document planned route examples as current implemented Route-Inventory.
@@ -94,7 +94,7 @@ Preferred future direction:
 
 ```text
 Route-Inventory/api.php                      # high-level includes or minimal core Route-Inventory
-Route-Inventory/api/v1/Storage-System-Architecture.php           # Storage-System-Architecture/media Route-Inventory
+Route-Inventory/api/v1/Storage-Architecture.php           # Storage-Architecture/media Route-Inventory
 Route-Inventory/api/v1/beauty.php            # beauty domain Route-Inventory
 Route-Inventory/api/v1/admin.php             # admin operations Route-Inventory
 ```
@@ -114,7 +114,7 @@ Auth middleware -> policy/gate/service authorization -> domain service action
 Avoid:
 
 ```text
-Request body owner_id -> direct database/Storage-System-Architecture action
+Request body owner_id -> direct database/Storage-Architecture action
 ```
 
 ## Response conventions
@@ -142,17 +142,17 @@ Recommended error response shape:
 
 Use Laravel defaults where appropriate, but keep new APIs predictable for frontend clients.
 
-## Storage-System-Architecture route plan
+## Storage-Architecture route plan
 
 Not implemented yet.
 
 Planned Route-Inventory:
 
 ```http
-POST /api/v1/Storage-System-Architecture/upload-slots
-POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
-GET  /api/v1/Storage-System-Architecture/media/{mediaId}/download-url
-DELETE /api/v1/Storage-System-Architecture/media/{mediaId}
+POST /api/v1/Storage-Architecture/upload-slots
+POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
+GET  /api/v1/Storage-Architecture/media/{mediaId}/download-url
+DELETE /api/v1/Storage-Architecture/media/{mediaId}
 ```
 
 Planned responsibilities:
