@@ -24,7 +24,7 @@ Browser
 
 Laravel API -> MySQL
 Laravel API -> Redis
-Laravel API -> filesystem / S3-compatible Storage-System-Architecture
+Laravel API -> filesystem / S3-compatible Storage-Architecture
 Laravel API -> external provider APIs
 ```
 
@@ -84,7 +84,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3003
 | Vendor dashboard UI state | `vendor-portal` |
 | Persistent database records | MySQL through `backend-engine` |
 | Queue/cache/session runtime | Redis through `backend-engine` |
-| Public/private media Storage-System-Architecture | Backend-mediated filesystem/S3-compatible Storage-System-Architecture |
+| Public/private media Storage-Architecture | Backend-mediated filesystem/S3-compatible Storage-Architecture |
 
 ## Security boundary
 
@@ -150,7 +150,7 @@ The System-Architecture should remain modular:
 admin-panel    = admin UI only
 storefront     = customer UI only
 vendor-portal  = seller/vendor UI only
-backend-engine = data, validation, protected integration, Storage-System-Architecture, provider orchestration
+backend-engine = data, validation, protected integration, Storage-Architecture, provider orchestration
 ```
 
 New protected features should be added to the backend first, then consumed by frontend apps through typed or clearly documented API clients.

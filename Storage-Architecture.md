@@ -1,7 +1,7 @@
 
-Current and target Storage-System-Architecture documentation for the Nuvia Beauty `development` branch.
+Current and target Storage-Architecture documentation for the Nuvia Beauty `development` branch.
 
-## Current Storage-System-Architecture state
+## Current Storage-Architecture state
 
 The backend currently has Laravel filesystem configuration in:
 
@@ -13,8 +13,8 @@ Current configured disks:
 
 | Disk | Driver | Visibility | Notes |
 |---|---|---|---|
-| `local` | `local` | private by default | Uses `Storage-System-Architecture_path('app')`. |
-| `public` | `local` | public | Uses `Storage-System-Architecture_path('app/public')` and `APP_URL/Storage-System-Architecture`. |
+| `local` | `local` | private by default | Uses `Storage-Architecture_path('app')`. |
+| `public` | `local` | public | Uses `Storage-Architecture_path('app/public')` and `APP_URL/Storage-Architecture`. |
 | `s3` | `s3` | public | Uses `AWS_*` variables and is currently public-oriented. |
 
 Current default disk:
@@ -29,7 +29,7 @@ Current backend `.env.example` default:
 FILESYSTEM_DISK=local
 ```
 
-## Current Storage-System-Architecture dependency state
+## Current Storage-Architecture dependency state
 
 The backend now includes the Flysystem S3 adapter dependency:
 
@@ -37,14 +37,14 @@ The backend now includes the Flysystem S3 adapter dependency:
 "league/flysystem-aws-s3-v3": "^3.30"
 ```
 
-This enables Laravel S3 filesystem disks for AWS S3 and S3-compatible Storage-System-Architecture providers such as MinIO or MinIO AIStor.
+This enables Laravel S3 filesystem disks for AWS S3 and S3-compatible Storage-Architecture providers such as MinIO or MinIO AIStor.
 
-## Target Storage-System-Architecture direction
+## Target Storage-Architecture direction
 
 Use this rule:
 
 ```text
-Application contract: S3-compatible Storage-System-Architecture
+Application contract: S3-compatible Storage-Architecture
 Preferred self-hosted provider: MinIO AIStor
 Fallback/alternative providers: AWS S3 or another S3-compatible object store
 ```
@@ -54,7 +54,7 @@ The application must not hardcode MinIO-only assumptions in business logic.
 Correct abstraction:
 
 ```text
-Laravel Storage-System-Architecture service -> S3-compatible disk -> configured provider endpoint
+Laravel Storage-Architecture service -> S3-compatible disk -> configured provider endpoint
 ```
 
 Incorrect abstraction:
@@ -74,7 +74,7 @@ Controller/business logic -> hardcoded MinIO endpoint
 
 ## Planned object key format
 
-Use deterministic prefixes and generated identifiers. Do not use raw original filenames as Storage-System-Architecture identity.
+Use deterministic prefixes and generated identifiers. Do not use raw original filenames as Storage-Architecture identity.
 
 ```text
 public/products/{shop_id}/{product_id}/{uuid}.{ext}
@@ -89,7 +89,7 @@ beauty/calibration/{profile_id}/{media_id}/calibration.{ext}
 Provider-neutral variables:
 
 ```env
-Storage-System-Architecture_DRIVER=s3_compatible
+Storage-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_ENDPOINT=http://minio:9000
 S3_REGION=us-east-1
@@ -138,7 +138,7 @@ Target browser upload flow:
 2. Backend validates actor, session, MIME type, size, and quota/purpose.
 3. Backend creates a pending media record.
 4. Backend returns a short-lived presigned PUT URL.
-5. Browser uploads directly to S3-compatible Storage-System-Architecture.
+5. Browser uploads directly to S3-compatible Storage-Architecture.
 6. Browser calls backend confirm endpoint.
 7. Backend verifies the object exists and marks media as confirmed.
 8. Worker/provider flow consumes the object through backend credentials.
@@ -176,7 +176,7 @@ shop_id
 owner_type
 owner_id
 asset_type
-Storage-System-Architecture_provider
+Storage-Architecture_provider
 disk_name
 bucket
 object_key
@@ -222,10 +222,10 @@ Non-negotiable rules:
 
 ```text
 No S3/MinIO/AIStor root credentials in frontend code.
-No Storage-System-Architecture access keys in NEXT_PUBLIC_* variables.
+No Storage-Architecture access keys in NEXT_PUBLIC_* variables.
 No permanent public URL for private beauty inputs/results/calibration images.
 No direct private bucket read without backend authorization.
-No controller-level Storage-System-Architecture implementation details.
+No controller-level Storage-Architecture implementation details.
 No original filename as trusted object identity.
 No raw image bytes in MySQL.
 No long-lived signed URLs.
@@ -255,7 +255,7 @@ Private assets must use short-lived signed URLs and backend ownership checks.
 
 ## CORS direction
 
-For browser direct uploads, S3-compatible Storage-System-Architecture must allow only required methods and origins.
+For browser direct uploads, S3-compatible Storage-Architecture must allow only required methods and origins.
 
 Recommended methods:
 
@@ -328,8 +328,8 @@ Correct backend layering:
 ```text
 Controller
   -> MediaAssetService
-    -> S3CompatibleStorage-System-ArchitectureService
-      -> Laravel Storage-System-Architecture disk
+    -> S3CompatibleStorage-ArchitectureService
+      -> Laravel Storage-Architecture disk
 ```
 
 The service layer owns:
@@ -358,10 +358,10 @@ As of this documentation state:
 
 ## Acceptance criteria for future implementation
 
-Storage-System-Architecture upgrade is complete only when:
+Storage-Architecture upgrade is complete only when:
 
 ```text
-Local dev can upload to S3-compatible Storage-System-Architecture through a presigned URL.
+Local dev can upload to S3-compatible Storage-Architecture through a presigned URL.
 Private beauty objects are not publicly readable.
 Public assets are CDN/public-bucket ready.
 Backend can swap MinIO/AIStor to AWS S3 by environment variables.

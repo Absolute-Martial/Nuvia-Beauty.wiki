@@ -64,7 +64,7 @@ storefront -> backend authorization endpoint -> short-lived media URL
 Future uploads should use:
 
 ```text
-storefront -> backend upload slot -> object Storage-System-Architecture upload -> backend confirm endpoint
+storefront -> backend upload slot -> object Storage-Architecture upload -> backend confirm endpoint
 ```
 
 ## Update rule
