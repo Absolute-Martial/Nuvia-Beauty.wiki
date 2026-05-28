@@ -41,7 +41,7 @@ Add controlled makeup virtual try-on (VTO) to improve visual purchase confidence
 
 ### Backend Deliverables
 - Makeup VTO task type and provider service/jobs
-- Eligibility service and result media Storage-Architecture
+- Eligibility service and result media Storage-System-Architecture
 - Save/discard endpoints and demo-mode support
 
 ### Frontend Deliverables
