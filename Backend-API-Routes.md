@@ -16,14 +16,14 @@ Package-owned commerce Route-Inventory registered by `marvel/shop` still exist o
 
 ```text
 GET  /api/user
-/api/v1/Storage-Architecture/*
+/api/v1/Storage-System-Architecture/*
 /api/v1/beauty/*
 ```
 
 The `/api/v1` includes are loaded from:
 
 ```text
-backend-engine/Route-Inventory/api/v1/Storage-Architecture.php
+backend-engine/Route-Inventory/api/v1/Storage-System-Architecture.php
 backend-engine/Route-Inventory/api/v1/beauty.php
 ```
 
@@ -35,24 +35,24 @@ backend-engine/Route-Inventory/api/v1/beauty.php
 |---|---|---|---|
 | `GET` | `/api/user` | `auth:api` | current |
 
-### Storage-Architecture Route-Inventory
+### Storage-System-Architecture Route-Inventory
 
 Owner domain:
 
 ```text
-App\Domains\Storage-Architecture
+App\Domains\Storage-System-Architecture
 ```
 
 | Method | Path | Middleware | Status |
 |---|---|---|---|
-| `POST` | `/api/v1/Storage-Architecture/upload-slots` | `auth:sanctum`, `email.verified` | current |
-| `POST` | `/api/v1/Storage-Architecture/media/{mediaId}/confirm` | `auth:sanctum`, `email.verified` | current |
-| `GET` | `/api/v1/Storage-Architecture/media/{mediaId}/download-url` | `auth:sanctum`, `email.verified` | current |
-| `DELETE` | `/api/v1/Storage-Architecture/media/{mediaId}` | `auth:sanctum`, `email.verified` | current |
+| `POST` | `/api/v1/Storage-System-Architecture/upload-slots` | `auth:sanctum`, `email.verified` | current |
+| `POST` | `/api/v1/Storage-System-Architecture/media/{mediaId}/confirm` | `auth:sanctum`, `email.verified` | current |
+| `GET` | `/api/v1/Storage-System-Architecture/media/{mediaId}/download-url` | `auth:sanctum`, `email.verified` | current |
+| `DELETE` | `/api/v1/Storage-System-Architecture/media/{mediaId}` | `auth:sanctum`, `email.verified` | current |
 
 Request responsibilities:
 
-- `upload-slots` validates actor, Storage-Architecture purpose, MIME type, size, and owner context.
+- `upload-slots` validates actor, Storage-System-Architecture purpose, MIME type, size, and owner context.
 - `confirm` verifies the uploaded object exists before marking metadata confirmed.
 - `download-url` authorizes access and returns a short-lived signed URL.
 - `DELETE` marks media discarded and queues deletion work.
@@ -116,7 +116,7 @@ Authorization rule:
 
 ## Current request shapes
 
-### `POST /api/v1/Storage-Architecture/upload-slots`
+### `POST /api/v1/Storage-System-Architecture/upload-slots`
 
 Required fields:
 
@@ -158,7 +158,7 @@ Response shape:
 {
   "data": {
     "media_id": 1,
-    "Storage-Architecture_provider": "minio_aistor",
+    "Storage-System-Architecture_provider": "minio_aistor",
     "disk_name": "s3_beauty_inputs",
     "bucket": "nuvia-private-beauty-inputs",
     "object_key": "beauty/inputs/3/guest-session-123/1/source.jpg",
@@ -173,7 +173,7 @@ Response shape:
 }
 ```
 
-### `POST /api/v1/Storage-Architecture/media/{mediaId}/confirm`
+### `POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm`
 
 Response shape:
 
@@ -186,7 +186,7 @@ Response shape:
 }
 ```
 
-### `GET /api/v1/Storage-Architecture/media/{mediaId}/download-url`
+### `GET /api/v1/Storage-System-Architecture/media/{mediaId}/download-url`
 
 Response shape:
 
@@ -300,7 +300,7 @@ Response shape:
 ## Current security rules
 
 - protected backend logic remains in Laravel only
-- browser clients never receive Storage-Architecture credentials
+- browser clients never receive Storage-System-Architecture credentials
 - private media reads use signed URLs only
 - recommendation writes do not trust arbitrary `customer_id` or `profile_id`
 - product mapping writes are checked against product shop ownership
