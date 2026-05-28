@@ -42,13 +42,13 @@ Current backend environment documentation through Phase 5.
 | `VENDOR_URL` | vendor portal URL | no |
 | `SANCTUM_STATEFUL_DOMAINS` | Sanctum browser domain list | no |
 
-## Phase 4 Storage-System-Architecture variables
+## Phase 4 Storage-Architecture variables
 
 Provider-neutral S3-compatible variables:
 
 | Variable | Purpose | Secret |
 |---|---|---|
-| `Storage-System-Architecture_DRIVER` | Storage-System-Architecture contract selector | no |
+| `Storage-Architecture_DRIVER` | Storage-Architecture contract selector | no |
 | `S3_PROVIDER` | provider label | no |
 | `S3_ENDPOINT` | S3-compatible endpoint | no |
 | `S3_REGION` | S3 region label | no |
@@ -85,7 +85,7 @@ FILESYSTEM_DISK=local
 FILESYSTEM_CLOUD=s3
 IMPORT_FILESYSTEM_DISK=local
 MEDIA_DISK=public
-Storage-System-Architecture_DRIVER=s3_compatible
+Storage-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_REGION=us-east-1
 S3_USE_PATH_STYLE_ENDPOINT=true

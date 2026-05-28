@@ -56,7 +56,7 @@ shop_id nullable
 owner_type
 owner_id
 asset_type
-Storage-System-Architecture_provider
+Storage-Architecture_provider
 disk_name
 bucket
 object_key

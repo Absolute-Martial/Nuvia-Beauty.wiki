@@ -6,7 +6,7 @@ Current backend implementation flow for Phase 4.
 Protected logic remains:
 
 ```text
-frontend apps -> backend-engine -> MySQL / Redis / S3-compatible Storage-System-Architecture
+frontend apps -> backend-engine -> MySQL / Redis / S3-compatible Storage-Architecture
 ```
 
 Protected logic does not move into:
@@ -17,17 +17,17 @@ Protected logic does not move into:
 
 ## Current Phase 4 flows
 
-### Storage-System-Architecture upload flow
+### Storage-Architecture upload flow
 
 ```text
 Frontend request
-  -> POST /api/v1/Storage-System-Architecture/upload-slots
-  -> Storage-System-ArchitectureController
+  -> POST /api/v1/Storage-Architecture/upload-slots
+  -> Storage-ArchitectureController
   -> MediaAssetService
   -> beauty_media_assets pending row
-  -> S3CompatibleStorage-System-ArchitectureService presigned PUT URL
-  -> browser uploads directly to object Storage-System-Architecture
-  -> POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
+  -> S3CompatibleStorage-ArchitectureService presigned PUT URL
+  -> browser uploads directly to object Storage-Architecture
+  -> POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
   -> object existence check
   -> metadata status becomes confirmed
 ```
@@ -36,9 +36,9 @@ Frontend request
 
 ```text
 Frontend request
-  -> GET /api/v1/Storage-System-Architecture/media/{mediaId}/download-url
+  -> GET /api/v1/Storage-Architecture/media/{mediaId}/download-url
   -> MediaAssetPolicy authorization
-  -> S3CompatibleStorage-System-ArchitectureService presigned GET URL
+  -> S3CompatibleStorage-ArchitectureService presigned GET URL
   -> browser reads the object with short-lived access
 ```
 
@@ -81,9 +81,9 @@ Vendor starts consultation in vendor-portal
 
 ```text
 Vendor requests private upload slot
-  -> POST /api/v1/Storage-System-Architecture/upload-slots with purpose=beauty_input
-  -> browser uploads directly to S3-compatible Storage-System-Architecture
-  -> POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
+  -> POST /api/v1/Storage-Architecture/upload-slots with purpose=beauty_input
+  -> browser uploads directly to S3-compatible Storage-Architecture
+  -> POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
   -> POST /api/v1/beauty/sessions/{id}/attach-media
   -> BeautySession links primary media asset
   -> BeautySession enters media_uploaded state
@@ -174,7 +174,7 @@ Customer opens product detail page
 
 Frontend security rule:
 
-- browser requests never receive Storage-System-Architecture credentials or provider secrets
+- browser requests never receive Storage-Architecture credentials or provider secrets
 
 ## Current admin and vendor support model
 
