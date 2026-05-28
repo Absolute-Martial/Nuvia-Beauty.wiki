@@ -1,24 +1,24 @@
 
-Current Storage-Architecture documentation for `backend-engine` on the `development` branch.
+Current Storage-System-Architecture documentation for `backend-engine` on the `development` branch.
 
 ## Current status
 
-Phase 4 Storage-Architecture foundation is implemented in:
+Phase 4 Storage-System-Architecture foundation is implemented in:
 
 ```text
 backend-engine/config/filesystems.php
-backend-engine/app/Domains/Storage-Architecture/
-backend-engine/Route-Inventory/api/v1/Storage-Architecture.php
+backend-engine/app/Domains/Storage-System-Architecture/
+backend-engine/Route-Inventory/api/v1/Storage-System-Architecture.php
 ```
 
 The backend now uses a provider-neutral S3-compatible contract while keeping the older AIStor/AWS variables as compatibility fallbacks.
 
 ## Current environment contract
 
-Primary Storage-Architecture variables:
+Primary Storage-System-Architecture variables:
 
 ```env
-Storage-Architecture_DRIVER=s3_compatible
+Storage-System-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_ENDPOINT=
 S3_REGION=us-east-1
@@ -75,7 +75,7 @@ Rules:
 Route:
 
 ```http
-POST /api/v1/Storage-Architecture/upload-slots
+POST /api/v1/Storage-System-Architecture/upload-slots
 ```
 
 Behavior:
@@ -91,7 +91,7 @@ Behavior:
 Route:
 
 ```http
-POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
+POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
 ```
 
 Behavior:
@@ -105,14 +105,14 @@ Behavior:
 Route:
 
 ```http
-GET /api/v1/Storage-Architecture/media/{mediaId}/download-url
+GET /api/v1/Storage-System-Architecture/media/{mediaId}/download-url
 ```
 
 Behavior:
 
 1. authorizes the actor
 2. creates a short-lived presigned GET URL
-3. never returns Storage-Architecture credentials
+3. never returns Storage-System-Architecture credentials
 4. never exposes a permanent private object URL
 
 ### Delete or discard
@@ -120,7 +120,7 @@ Behavior:
 Route:
 
 ```http
-DELETE /api/v1/Storage-Architecture/media/{mediaId}
+DELETE /api/v1/Storage-System-Architecture/media/{mediaId}
 ```
 
 Behavior:

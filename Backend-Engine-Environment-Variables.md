@@ -20,25 +20,25 @@
 | `FRONTEND_URL` | Storefront URL | Yes | Yes | `http://localhost:3003` |
 | `ADMIN_URL` | Admin URL | No | Yes | `http://localhost:3002` |
 | `VENDOR_URL` | Vendor portal URL | No | Yes | `http://localhost:3004` |
-| `FILESYSTEM_DISK` | Default Storage-Architecture disk | No | Yes | `local` |
+| `FILESYSTEM_DISK` | Default Storage-System-Architecture disk | No | Yes | `local` |
 | `FILESYSTEM_CLOUD` | Default cloud disk | No | No | `s3` |
 | `IMPORT_FILESYSTEM_DISK` | Disk used for CSV imports | No | No | `s3` |
 | `MEDIA_DISK` | Disk used for media library uploads | No | No | `public` or `s3` |
-| `AISTOR_ACCESS_KEY_ID` | AIStor S3 access key | No | Yes for object Storage-Architecture | secret |
-| `AISTOR_SECRET_ACCESS_KEY` | AIStor S3 secret | No | Yes for object Storage-Architecture | secret |
-| `AISTOR_REGION` | AIStor region label | No | Yes for object Storage-Architecture | `us-east-1` |
-| `AISTOR_BUCKET` | AIStor bucket name | No | Yes for object Storage-Architecture | `nuvia-public` |
+| `AISTOR_ACCESS_KEY_ID` | AIStor S3 access key | No | Yes for object Storage-System-Architecture | secret |
+| `AISTOR_SECRET_ACCESS_KEY` | AIStor S3 secret | No | Yes for object Storage-System-Architecture | secret |
+| `AISTOR_REGION` | AIStor region label | No | Yes for object Storage-System-Architecture | `us-east-1` |
+| `AISTOR_BUCKET` | AIStor bucket name | No | Yes for object Storage-System-Architecture | `nuvia-public` |
 | `AISTOR_PUBLIC_URL` | Public object URL base | Yes | No | `https://assets.example.com` |
-| `AISTOR_ENDPOINT` | Internal AIStor API endpoint | No | Yes for object Storage-Architecture | `http://aistor:9000` |
+| `AISTOR_ENDPOINT` | Internal AIStor API endpoint | No | Yes for object Storage-System-Architecture | `http://aistor:9000` |
 | `AISTOR_USE_PATH_STYLE_ENDPOINT` | Path-style object URLs | No | No | `true` |
 | `AISTOR_BUCKET_ENDPOINT` | Bucket-hostname style routing | No | No | `false` |
 | `AISTOR_ROOT_PREFIX` | Optional bucket prefix | No | No | `uploads` |
 | `YOUCAM_API_BASE_URL` | Perfect Corp API base URL | No | Yes for try-on | `https://yce-api-01.makeupar.com` |
 | `YOUCAM_API_KEY` | Perfect Corp API key | No | Yes for try-on | secret |
 | `YOUCAM_API_BEARER_KEY` | Optional alternate bearer token | No | No | secret |
-| `NUVIA_SETTINGS_PATH` | Private settings JSON path | No | Yes | `Storage-Architecture/app/private/nuvia/settings/nuvia.settings.json` |
-| `NUVIA_TRYON_SOURCE_PATH` | Private source photo path | No | Yes | `Storage-Architecture/app/private/nuvia/try-on/source-photos` |
-| `NUVIA_TRYON_RESULT_PATH` | Private try-on result path | No | Yes | `Storage-Architecture/app/private/nuvia/try-on/results` |
+| `NUVIA_SETTINGS_PATH` | Private settings JSON path | No | Yes | `Storage-System-Architecture/app/private/nuvia/settings/nuvia.settings.json` |
+| `NUVIA_TRYON_SOURCE_PATH` | Private source photo path | No | Yes | `Storage-System-Architecture/app/private/nuvia/try-on/source-photos` |
+| `NUVIA_TRYON_RESULT_PATH` | Private try-on result path | No | Yes | `Storage-System-Architecture/app/private/nuvia/try-on/results` |
 | `FLAGS_ENABLED` | Feature flag toggle | No | No | `false` |
 | `FLAGS_PROVIDER` | Feature flag provider | No | No | `local` |
 | `SENTRY_LARAVEL_DSN` | Sentry DSN | No | No | secret |

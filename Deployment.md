@@ -32,9 +32,9 @@ APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
 ```
 
-## AIStor / S3-Compatible Storage-Architecture
+## AIStor / S3-Compatible Storage-System-Architecture
 
-The backend is configured for S3-compatible Storage-Architecture using:
+The backend is configured for S3-compatible Storage-System-Architecture using:
 
 - `FILESYSTEM_DISK=s3`
 - `MEDIA_DISK=s3`
