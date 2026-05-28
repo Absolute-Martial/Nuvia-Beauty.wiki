@@ -52,6 +52,17 @@ quota overview
 product mapping tools
 ```
 
+## Current Phase 4 mapping support
+
+Phase 4 now adds a minimal admin beauty mapping editor inside the existing product edit flow.
+
+Current support:
+
+- admin product edit screens can view and save beauty mapping tags
+- admin can trigger product signal recompute for the current product
+- backend product mapping APIs remain the source of truth under `/api/v1/beauty/product-mappings`
+- backend product signal recompute remains admin-only under `/api/v1/admin/beauty/recommendations/recompute`
+
 ## Maintenance rule
 
 Update this file whenever a new admin process or feature category is added, removed, or renamed.
