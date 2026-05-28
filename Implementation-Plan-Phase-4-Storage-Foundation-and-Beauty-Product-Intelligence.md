@@ -16,14 +16,14 @@
 
 | Sub-plan | Path |
 |---|---|
-| Development Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/development-sub-plan.md` |
-| Testing Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/testing-sub-plan.md` |
-| Deployment Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/Deployment-sub-plan.md` |
-| Security Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/security-sub-plan.md` |
-| Infrastructure Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/infrastructure-sub-plan.md` |
-| Rollback and Recovery Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/rollback-recovery-plan.md` |
-| Monitoring and Maintenance Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/monitoring-maintenance-plan.md` |
-| Documentation Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/documentation-plan.md` |
+| Development Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/development-sub-plan.md` |
+| Testing Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/testing-sub-plan.md` |
+| Deployment Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/Deployment-sub-plan.md` |
+| Security Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/security-sub-plan.md` |
+| Infrastructure Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/infrastructure-sub-plan.md` |
+| Rollback and Recovery Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/rollback-recovery-plan.md` |
+| Monitoring and Maintenance Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/monitoring-maintenance-plan.md` |
+| Documentation Plan | `docs/Implementation-Plan-Phase-4-Storage-Foundation-and-Beauty-Product-Intelligence/documentation-plan.md` |
 
 ## 1. Executive Summary
 
