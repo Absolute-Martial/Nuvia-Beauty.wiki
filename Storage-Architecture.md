@@ -1,20 +1,20 @@
 
-Root Storage-System-Architecture System-Architecture notes for Phase 4.
+Root Storage-Architecture System-Architecture notes for Phase 4.
 
 ## Current implementation
 
-Nuvia Beauty now uses a backend-owned S3-compatible Storage-System-Architecture contract implemented in Laravel.
+Nuvia Beauty now uses a backend-owned S3-compatible Storage-Architecture contract implemented in Laravel.
 
 Implemented surfaces:
 
 - provider-neutral S3 environment variables in `backend-engine/.env.example`
 - explicit public and private disks in `backend-engine/config/filesystems.php`
-- Storage-System-Architecture metadata in `beauty_media_assets`
-- signed upload and download APIs under `/api/v1/Storage-System-Architecture/*`
+- Storage-Architecture metadata in `beauty_media_assets`
+- signed upload and download APIs under `/api/v1/Storage-Architecture/*`
 
 ## Public and private separation
 
-Current Storage-System-Architecture split:
+Current Storage-Architecture split:
 
 | Disk | Visibility | Purpose |
 |---|---|---|
@@ -27,7 +27,7 @@ Rules:
 
 - browser uploads go through short-lived signed URLs
 - browser downloads for private media go through short-lived signed URLs
-- Storage-System-Architecture credentials stay backend-only
+- Storage-Architecture credentials stay backend-only
 - media bytes are never stored in MySQL
 
 ## Current API contract
@@ -35,10 +35,10 @@ Rules:
 Implemented Route-Inventory:
 
 ```text
-POST   /api/v1/Storage-System-Architecture/upload-slots
-POST   /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
-GET    /api/v1/Storage-System-Architecture/media/{mediaId}/download-url
-DELETE /api/v1/Storage-System-Architecture/media/{mediaId}
+POST   /api/v1/Storage-Architecture/upload-slots
+POST   /api/v1/Storage-Architecture/media/{mediaId}/confirm
+GET    /api/v1/Storage-Architecture/media/{mediaId}/download-url
+DELETE /api/v1/Storage-Architecture/media/{mediaId}
 ```
 
 These APIs are owned by `backend-engine`. Frontend apps consume them through REST only.
@@ -64,4 +64,4 @@ without hardcoding provider-specific controller logic into the browser or fronte
 Not implemented yet:
 
 - scheduled expired-media cleanup registration
-- Storage-System-Architecture operations dashboard UI in admin or vendor apps
+- Storage-Architecture operations dashboard UI in admin or vendor apps

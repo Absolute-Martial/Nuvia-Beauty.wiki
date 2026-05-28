@@ -41,7 +41,7 @@ storefront      -> backend-engine
 vendor-portal   -> backend-engine
 backend-engine  -> MySQL
 backend-engine  -> Redis
-backend-engine  -> filesystem / S3-compatible Storage-System-Architecture
+backend-engine  -> filesystem / S3-compatible Storage-Architecture
 backend-engine  -> external provider APIs
 ```
 
@@ -131,7 +131,7 @@ Current purpose:
 - Laravel API.
 - Commerce/business backend.
 - Database owner.
-- Protected integration boundary for Storage-System-Architecture and provider APIs.
+- Protected integration boundary for Storage-Architecture and provider APIs.
 - Queue/cache/session integration through Redis.
 
 Current stack:
@@ -221,7 +221,7 @@ Private signed URL generation
 | `APP_*` | Backend | No, unless returned by API |
 | `DB_*` | Backend/Docker | No |
 | `REDIS_*` | Backend/Docker | No |
-| `S3_*` / `AWS_*` | Backend/Storage-System-Architecture layer | No |
+| `S3_*` / `AWS_*` | Backend/Storage-Architecture layer | No |
 | Provider API keys | Backend only | No |
 
 ## Documentation rule

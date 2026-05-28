@@ -73,7 +73,7 @@ This is useful for simple local development but wrong for slow operations such a
 ```text
 external provider calls
 image processing
-large Storage-System-Architecture operations
+large Storage-Architecture operations
 media deletion batches
 provider polling
 email or notification fan-out
@@ -112,7 +112,7 @@ Recommended future jobs:
 | `CreateProviderTask` | Prepare uploaded media and create provider-side task. |
 | `PollProviderTask` | Poll provider task status and persist normalized result. |
 | `ReconcileQuotaUsage` | Adjust estimated vs actual units after task completion. |
-| `SyncStorage-System-ArchitectureLifecycleRules` | Create/update object lifecycle rules in S3-compatible Storage-System-Architecture. |
+| `SyncStorage-ArchitectureLifecycleRules` | Create/update object lifecycle rules in S3-compatible Storage-Architecture. |
 | `SendTransactionalNotification` | Send email/SMS/notification events outside request lifecycle. |
 
 ## Job design rules
@@ -134,7 +134,7 @@ require browser state
 hold database transactions during external calls
 log secrets or signed URLs
 perform multiple unrelated workflows
-silently swallow provider/Storage-System-Architecture failures
+silently swallow provider/Storage-Architecture failures
 ```
 
 ## Retry rules
@@ -169,7 +169,7 @@ Recommended flow:
 
 ```text
 API request
-  -> validate auth/quota/Storage-System-Architecture
+  -> validate auth/quota/Storage-Architecture
   -> create task record
   -> dispatch CreateProviderTask
   -> provider task created
@@ -191,7 +191,7 @@ Recommended flow:
 scheduled command or API discard action
   -> find expired/discarded media records
   -> dispatch delete job
-  -> delete object from Storage-System-Architecture
+  -> delete object from Storage-Architecture
   -> mark record deleted
   -> record failure if deletion fails
 ```
@@ -224,7 +224,7 @@ Recommended scheduled tasks:
 Delete expired media assets: hourly or daily
 Retry eligible failed provider tasks: every few minutes
 Quota reset/reconciliation: daily/monthly depending plan
-Storage-System-Architecture lifecycle sync: on deploy or daily
+Storage-Architecture lifecycle sync: on deploy or daily
 ```
 
 ## Observability requirements

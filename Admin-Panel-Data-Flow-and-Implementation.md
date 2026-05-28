@@ -41,7 +41,7 @@ Current note:
 The app does not yet use environment-driven image remotePatterns.
 ```
 
-## Planned Storage-System-Architecture/media flow
+## Planned Storage-Architecture/media flow
 
 Not implemented yet.
 
