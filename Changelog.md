@@ -7,16 +7,16 @@ This file tracks System-Architecture, implementation, and documentation changes 
 - Added `docs/Documentation-Index.md` as root entry point.
 - Initial documentation includes service directories, runtime, tech stack, ports, and workspace info.
 - Documented Dockerfile environment, Next.js configs, and image domain allowlists.
-- Added future guidance for Storage-System-Architecture System-Architecture (S3-compatible/MinIO/AIStor) and backend API-mediated media flow.
+- Added future guidance for Storage-Architecture System-Architecture (S3-compatible/MinIO/AIStor) and backend API-mediated media flow.
 - Removed old `SERVICE.md` from `admin-panel` and migrated content to structured docs format.
 
 ## 2026-05-28
 
-- Implemented the Phase 4 S3-compatible Storage-System-Architecture foundation in `backend-engine/config/filesystems.php` with `s3_public`, `s3_beauty_inputs`, `s3_beauty_results`, and `s3_beauty_calibration`.
-- Added Phase 4 Storage-System-Architecture metadata and cleanup domain code under `backend-engine/app/Domains/Storage-System-Architecture/`.
+- Implemented the Phase 4 S3-compatible Storage-Architecture foundation in `backend-engine/config/filesystems.php` with `s3_public`, `s3_beauty_inputs`, `s3_beauty_results`, and `s3_beauty_calibration`.
+- Added Phase 4 Storage-Architecture metadata and cleanup domain code under `backend-engine/app/Domains/Storage-Architecture/`.
 - Added Phase 4 beauty mapping and deterministic recommendation domain code under `backend-engine/app/Domains/Beauty/`.
 - Added new backend migrations for `beauty_media_assets`, `beauty_product_mappings`, and `beauty_recommendations`.
-- Added app-level `/api/v1/Storage-System-Architecture/*` and `/api/v1/beauty/*` route files.
+- Added app-level `/api/v1/Storage-Architecture/*` and `/api/v1/beauty/*` route files.
 - Added a controlled `BeautyProductMappingSeeder` workflow for the first 10 existing products.
 - Added storefront recommendation UI components with score, confidence, reasons, warnings, loading, error, and empty states.
 - Updated root and backend documentation to reflect the current Phase 4 implementation and the controlled admin/vendor mapping workflow.

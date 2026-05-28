@@ -45,7 +45,7 @@ Future admin features should be documented here only after implementation or cle
 Potential planned areas:
 
 ```text
-Storage-System-Architecture health view
+Storage-Architecture health view
 provider mode control
 failed task list
 quota overview

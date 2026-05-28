@@ -47,7 +47,7 @@ Future seller features should be documented here only after implementation or cl
 Potential planned areas:
 
 ```text
-Storage-System-Architecture health view
+Storage-Architecture health view
 provider mode control
 failed task list
 quota overview
@@ -62,7 +62,7 @@ Current vendor-facing position:
 
 - vendor product edit screens can view and save beauty mapping tags for owned products
 - backend ownership checks still gate `/api/v1/beauty/product-mappings`
-- no Storage-System-Architecture credentials, media secrets, or provider logic are exposed to the vendor frontend
+- no Storage-Architecture credentials, media secrets, or provider logic are exposed to the vendor frontend
 - advanced moderation, approval, or seller scoring workflows remain out of scope for this phase
 
 ## Maintenance rule

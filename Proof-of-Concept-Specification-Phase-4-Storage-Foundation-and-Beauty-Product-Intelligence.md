@@ -6,18 +6,18 @@
 | Project | Nuvia Beauty |
 | Repository | `Absolute-Martial/Nuvia-Beauty` |
 | Branch | `development` |
-| PoC phase | Phase 4: S3-compatible Storage-System-Architecture foundation and beauty product intelligence |
+| PoC phase | Phase 4: S3-compatible Storage-Architecture foundation and beauty product intelligence |
 | Current Deployment state | Base app deployed for testing |
 | Primary Service-Map | `backend-engine`, `storefront`, `admin-panel`, `vendor-portal` |
-| Storage-System-Architecture direction | S3-compatible object Storage-System-Architecture, MinIO/AIStor preferred self-hosted provider |
+| Storage-Architecture direction | S3-compatible object Storage-Architecture, MinIO/AIStor preferred self-hosted provider |
 
 ## 1. Executive Summary
 
-Nuvia Beauty is being advanced from a deployed base commerce application into a beauty-focused commerce and consultation platform. The current base Deployment already exposes the core runtime surfaces: customer storefront, admin panel, vendor portal, backend API, and S3/MinIO-compatible endpoints. The next PoC focuses on turning this deployed base into a structured, push-ready product foundation by implementing S3-compatible media Storage-System-Architecture and the first beauty product intelligence layer.
+Nuvia Beauty is being advanced from a deployed base commerce application into a beauty-focused commerce and consultation platform. The current base Deployment already exposes the core runtime surfaces: customer storefront, admin panel, vendor portal, backend API, and S3/MinIO-compatible endpoints. The next PoC focuses on turning this deployed base into a structured, push-ready product foundation by implementing S3-compatible media Storage-Architecture and the first beauty product intelligence layer.
 
 This PoC will prove that Nuvia Beauty can safely manage public and private media, support beauty-specific product metadata, generate deterministic product recommendations, and prepare the platform for future AI/provider workflows such as skin analysis, virtual try-on, seller-assisted consultation, and reusable customer beauty profiles.
 
-The immediate priority is not full AI automation. The priority is the foundation required before AI can be trusted: Storage-System-Architecture boundaries, media ownership, product mappings, recommendation rules, admin/vendor controls, and clear documentation.
+The immediate priority is not full AI automation. The priority is the foundation required before AI can be trusted: Storage-Architecture boundaries, media ownership, product mappings, recommendation rules, admin/vendor controls, and clear documentation.
 
 ## 2. Current Deployment Context
 
@@ -32,7 +32,7 @@ Observed deployed service surfaces:
 | Vendor Portal | Seller/vendor dashboard | `3004` |
 | Backend API | Laravel backend API | `8000` |
 | S3 Assets Endpoint | S3-compatible object API endpoint | `9000` |
-| S3 Console Endpoint | Storage-System-Architecture console/admin UI | `9001` |
+| S3 Console Endpoint | Storage-Architecture console/admin UI | `9001` |
 
 The deployed environment uses HTTPS, Let's Encrypt certificates, and Cloudflare-backed domains. This provides a valid foundation for browser-based workflows, media uploads, PWA testing, and API integration.
 
@@ -40,7 +40,7 @@ The deployed environment uses HTTPS, Let's Encrypt certificates, and Cloudflare-
 
 ### 3.1 Primary Objectives
 
-1. Implement an S3-compatible Storage-System-Architecture System-Architecture that works with MinIO/AIStor and remains portable to AWS S3 or another compatible provider.
+1. Implement an S3-compatible Storage-Architecture System-Architecture that works with MinIO/AIStor and remains portable to AWS S3 or another compatible provider.
 2. Separate public media from private beauty/customer media.
 3. Create backend-controlled media upload and access flows.
 4. Add beauty-specific product metadata and mapping capabilities.
@@ -57,7 +57,7 @@ It must show:
 ```text
 Customers receive clearer beauty product guidance.
 Vendors can configure beauty-relevant product data.
-Admins can control mapping, Storage-System-Architecture, and operational settings.
+Admins can control mapping, Storage-Architecture, and operational settings.
 The backend can safely handle public/private media.
 The system is ready for future AI analysis and try-on workflows.
 ```
@@ -65,7 +65,7 @@ The system is ready for future AI analysis and try-on workflows.
 ### 3.3 Engineering Goals
 
 ```text
-No frontend Storage-System-Architecture credentials.
+No frontend Storage-Architecture credentials.
 No hardcoded MinIO-only logic in business code.
 No raw private media stored in MySQL.
 No undocumented route or data-flow changes.
@@ -76,7 +76,7 @@ No planned features described as already implemented.
 
 ### 4.1 In Scope
 
-#### Storage-System-Architecture Foundation
+#### Storage-Architecture Foundation
 
 - S3-compatible backend configuration.
 - MinIO/AIStor-compatible environment variables.
@@ -108,7 +108,7 @@ No planned features described as already implemented.
 
 - Root PoC documentation.
 - Service-level documentation updates.
-- Storage-System-Architecture implementation checklist.
+- Storage-Architecture implementation checklist.
 - Current vs planned labels.
 - API contract documentation for new endpoints.
 
@@ -135,7 +135,7 @@ Social sharing of beauty results
 - Existing service layout must be preserved: `backend-engine`, `storefront`, `admin-panel`, `vendor-portal`.
 - Laravel remains backend authority for protected operations.
 - Frontend apps remain browser-facing clients only.
-- Storage-System-Architecture implementation must stay S3-compatible, not MinIO-hardcoded.
+- Storage-Architecture implementation must stay S3-compatible, not MinIO-hardcoded.
 - Private customer/beauty media must not become public assets.
 - AI/provider keys must remain backend-only.
 
@@ -150,7 +150,7 @@ Required additions:
 ```text
 S3-compatible disk configuration
 media metadata migration
-Storage-System-Architecture service layer
+Storage-Architecture service layer
 upload-slot API endpoint
 upload-confirm API endpoint
 private-download API endpoint
@@ -164,7 +164,7 @@ admin/vendor-safe API responses
 Recommended backend structure:
 
 ```text
-backend-engine/app/Domains/Storage-System-Architecture/
+backend-engine/app/Domains/Storage-Architecture/
 ├── Controllers/
 ├── DTO/
 ├── Jobs/
@@ -179,9 +179,9 @@ backend-engine/app/Domains/Beauty/
 └── Policies/
 ```
 
-### 5.2 Storage-System-Architecture Requirements
+### 5.2 Storage-Architecture Requirements
 
-Required Storage-System-Architecture model:
+Required Storage-Architecture model:
 
 | Bucket | Visibility | Purpose |
 |---|---|---|
@@ -193,7 +193,7 @@ Required Storage-System-Architecture model:
 Required environment pattern:
 
 ```env
-Storage-System-Architecture_DRIVER=s3_compatible
+Storage-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_ENDPOINT=https://s3-assets-example-domain
 S3_REGION=us-east-1
@@ -251,7 +251,7 @@ shop_id nullable
 owner_type
 owner_id
 asset_type
-Storage-System-Architecture_provider
+Storage-Architecture_provider
 disk_name
 bucket
 object_key
@@ -321,7 +321,7 @@ Required:
 
 ```text
 allow vendor to view/edit beauty product metadata where practical
-support product image/media flow through backend-controlled Storage-System-Architecture
+support product image/media flow through backend-controlled Storage-Architecture
 show product mapping fields or mapping status
 ```
 
@@ -331,7 +331,7 @@ Required:
 
 ```text
 admin product mapping controls where practical
-Storage-System-Architecture/provider configuration visibility where practical
+Storage-Architecture/provider configuration visibility where practical
 failed media/provider task placeholders if full workflow is deferred
 ```
 
@@ -340,10 +340,10 @@ failed media/provider task placeholders if full workflow is deferred
 Planned API endpoints:
 
 ```http
-POST /api/v1/Storage-System-Architecture/upload-slots
-POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
-GET  /api/v1/Storage-System-Architecture/media/{mediaId}/download-url
-DELETE /api/v1/Storage-System-Architecture/media/{mediaId}
+POST /api/v1/Storage-Architecture/upload-slots
+POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
+GET  /api/v1/Storage-Architecture/media/{mediaId}/download-url
+DELETE /api/v1/Storage-Architecture/media/{mediaId}
 GET  /api/v1/beauty/recommendations
 POST /api/v1/beauty/recommendations/generate
 GET  /api/v1/beauty/product-mappings
@@ -356,7 +356,7 @@ If existing package route conventions conflict, use the closest existing Laravel
 ### 5.6 Security and Access Requirements
 
 ```text
-Frontend must not receive Storage-System-Architecture access keys.
+Frontend must not receive Storage-Architecture access keys.
 Frontend must not receive provider API keys.
 Private media must not be stored in public buckets.
 Signed URLs must be short-lived.
@@ -375,7 +375,7 @@ Backend must avoid logging full signed URLs or secrets.
 | Storefront starts successfully | Required |
 | Admin panel starts successfully | Required |
 | Vendor portal starts successfully | Required |
-| S3-compatible Storage-System-Architecture config works | Required |
+| S3-compatible Storage-Architecture config works | Required |
 | Public media bucket works | Required |
 | Private media bucket blocks public access | Required |
 | Upload slot endpoint works | Required |
@@ -384,7 +384,7 @@ Backend must avoid logging full signed URLs or secrets.
 | Product mapping data persists | Required |
 | Recommendation endpoint returns scored products | Required |
 | Reason/warning cards render | Required |
-| No Storage-System-Architecture/provider secrets in browser | Required |
+| No Storage-Architecture/provider secrets in browser | Required |
 | Documentation updated | Required |
 
 ### 6.2 Product Success Criteria
@@ -406,7 +406,7 @@ Backend must avoid logging full signed URLs or secrets.
 | Signed upload TTL | 15 minutes default |
 | Signed download TTL | 60 minutes default |
 | Recommendation generation latency | Under 1 second for seeded dataset |
-| Public/private Storage-System-Architecture separation | 100% pass in manual verification |
+| Public/private Storage-Architecture separation | 100% pass in manual verification |
 | Secret exposure in browser bundle/network | 0 findings |
 | Seed product coverage | At least 10 beauty products |
 | Recommendation output coverage | At least 3 products per eligible request |
@@ -435,7 +435,7 @@ Known environment values documented
 No confusion between current and planned features
 ```
 
-### Milestone 2: Storage-System-Architecture Configuration
+### Milestone 2: Storage-Architecture Configuration
 
 Duration: 1 to 2 days
 
@@ -446,7 +446,7 @@ S3-compatible env variables
 Laravel public/private disks
 MinIO/AIStor endpoint support
 Bucket naming convention
-Storage-System-Architecture docs updated
+Storage-Architecture docs updated
 ```
 
 Exit criteria:
@@ -465,7 +465,7 @@ Deliverables:
 
 ```text
 media metadata migration
-Storage-System-Architecture service layer
+Storage-Architecture service layer
 upload slot endpoint
 confirm endpoint
 private download endpoint
@@ -530,7 +530,7 @@ Deliverables:
 ```text
 manual QA checklist
 secret exposure check
-Storage-System-Architecture access check
+Storage-Architecture access check
 seed data verification
 docs/Changelog update
 push-ready summary
@@ -550,16 +550,16 @@ Known gaps are explicitly listed
 
 | Role | Responsibility |
 |---|---|
-| Backend engineer | Laravel Storage-System-Architecture, media metadata, APIs, recommendation service |
+| Backend engineer | Laravel Storage-Architecture, media metadata, APIs, recommendation service |
 | Frontend engineer | Storefront/vendor/admin UI integration |
 | DevOps engineer | S3/MinIO/AIStor endpoint, bucket setup, Deployment validation |
-| QA/tester | Manual verification, Storage-System-Architecture access tests, UI flow checks |
+| QA/tester | Manual verification, Storage-Architecture access tests, UI flow checks |
 | Product owner | Scope control, acceptance criteria, copy/language review |
 
 For a solo build, execute in this order:
 
 ```text
-backend Storage-System-Architecture
+backend Storage-Architecture
 backend mappings
 recommendation endpoint
 storefront display
@@ -574,7 +574,7 @@ Existing deployed app environment
 Backend API service
 MySQL database
 Redis service
-S3-compatible object Storage-System-Architecture endpoint
+S3-compatible object Storage-Architecture endpoint
 Public and private buckets
 Cloudflare/HTTPS routing
 Laravel logs
@@ -598,8 +598,8 @@ Recommendation seed profiles or request payloads
 
 ```text
 Root PoC spec
-Root Storage-System-Architecture docs
-Backend Storage-System-Architecture docs
+Root Storage-Architecture docs
+Backend Storage-Architecture docs
 Backend API Route-Inventory docs
 Frontend service docs updated where integration changes
 Changelog entry
@@ -612,7 +612,7 @@ Implementation checklist
 |---|---|---:|---|
 | S3-compatible endpoint misconfiguration | Uploads fail | Medium | Use env-driven config and verify disks separately |
 | Private media accidentally public | High privacy risk | Medium | Separate buckets and test public access denial |
-| Frontend receives Storage-System-Architecture credentials | High security risk | Low/Medium | Backend-only env and browser network check |
+| Frontend receives Storage-Architecture credentials | High security risk | Low/Medium | Backend-only env and browser network check |
 | MinIO-specific code blocks future S3 portability | Medium | Medium | Code against Laravel/Flysystem abstraction |
 | Recommendation logic feels weak | Medium product risk | Medium | Use clear reason cards and seeded beauty tags |
 | Scope expands into full AI before foundation | High delivery risk | High | Keep AI/provider live calls out of required PoC scope |
@@ -628,7 +628,7 @@ Implementation checklist
 By the end of the PoC, Nuvia Beauty should have:
 
 ```text
-S3-compatible Storage-System-Architecture foundation
+S3-compatible Storage-Architecture foundation
 public/private media separation
 backend-issued upload URLs
 private signed read flow
@@ -658,7 +658,7 @@ The PoC should support the next push by proving:
 
 ```text
 The base Deployment is operational.
-The Storage-System-Architecture foundation is safe and scalable.
+The Storage-Architecture foundation is safe and scalable.
 The beauty recommendation layer is visible and explainable.
 The system can be demoed to shops, collaborators, or early testers.
 The future AI roadmap has a stable technical base.
@@ -667,7 +667,7 @@ The future AI roadmap has a stable technical base.
 ## 11. Acceptance Checklist
 
 ```text
-[ ] Backend runs with configured Storage-System-Architecture env.
+[ ] Backend runs with configured Storage-Architecture env.
 [ ] Public bucket can serve product/shop assets.
 [ ] Private bucket does not expose objects publicly.
 [ ] Upload slot endpoint returns temporary upload URL.
@@ -680,7 +680,7 @@ The future AI roadmap has a stable technical base.
 [ ] Recommendation card includes reasons and warnings.
 [ ] Storefront renders recommendation output.
 [ ] Vendor/admin mapping support exists or controlled seed process is documented.
-[ ] Browser bundle/network contains no backend Storage-System-Architecture/provider secrets.
+[ ] Browser bundle/network contains no backend Storage-Architecture/provider secrets.
 [ ] Root and service docs are updated.
 [ ] Changelog is updated.
 ```
@@ -702,4 +702,4 @@ failed task admin view
 saved profile reopen flow
 ```
 
-Do not move into full customer self-scan or multi-provider AI before Storage-System-Architecture, mappings, recommendations, and media security are verified.
+Do not move into full customer self-scan or multi-provider AI before Storage-Architecture, mappings, recommendations, and media security are verified.
