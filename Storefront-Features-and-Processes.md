@@ -67,7 +67,7 @@ The recommendation UI is intentionally frontend-only in presentation and backend
 
 - browser requests use existing REST plumbing
 - no database or provider access exists in the storefront
-- no Storage-Architecture credentials are exposed to the browser bundle
+- no Storage-System-Architecture credentials are exposed to the browser bundle
 
 ## Maintenance rule
 

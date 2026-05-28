@@ -9,27 +9,27 @@
 | Document type | Implementation Plan Package |
 | Status | Draft for execution alignment |
 | Target phase | Phase 4 |
-| Primary scope | S3-compatible Storage-Architecture foundation and beauty product intelligence |
+| Primary scope | S3-compatible Storage-System-Architecture foundation and beauty product intelligence |
 | Audience | Product, engineering, System-Architecture, Deployment, QA, and stakeholder teams |
 
 ## Sub-Plan Documents
 
 | Sub-plan | Path |
 |---|---|
-| Development Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/development-sub-plan.md` |
-| Testing Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/testing-sub-plan.md` |
-| Deployment Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/Deployment-sub-plan.md` |
-| Security Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/security-sub-plan.md` |
-| Infrastructure Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/infrastructure-sub-plan.md` |
-| Rollback and Recovery Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/rollback-recovery-plan.md` |
-| Monitoring and Maintenance Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/monitoring-maintenance-plan.md` |
-| Documentation Plan | `docs/Implementation-Plan-Phase-4-Storage-Architecture-Foundation-and-Beauty-Product-Intelligence/documentation-plan.md` |
+| Development Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/development-sub-plan.md` |
+| Testing Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/testing-sub-plan.md` |
+| Deployment Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/Deployment-sub-plan.md` |
+| Security Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/security-sub-plan.md` |
+| Infrastructure Sub-Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/infrastructure-sub-plan.md` |
+| Rollback and Recovery Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/rollback-recovery-plan.md` |
+| Monitoring and Maintenance Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/monitoring-maintenance-plan.md` |
+| Documentation Plan | `docs/Implementation-Plan-Phase-4-Storage-System-Architecture-Foundation-and-Beauty-Product-Intelligence/documentation-plan.md` |
 
 ## 1. Executive Summary
 
-Nuvia Beauty has a deployed base application with four core Service-Map: `backend-engine`, `storefront`, `admin-panel`, and `vendor-portal`. The next implementation phase will convert the deployed base into a differentiated beauty-commerce foundation by adding S3-compatible media Storage-Architecture and the first beauty product intelligence layer.
+Nuvia Beauty has a deployed base application with four core Service-Map: `backend-engine`, `storefront`, `admin-panel`, and `vendor-portal`. The next implementation phase will convert the deployed base into a differentiated beauty-commerce foundation by adding S3-compatible media Storage-System-Architecture and the first beauty product intelligence layer.
 
-This implementation plan defines the work required to build, validate, deploy, and maintain the Phase 4 scope. The plan intentionally prioritizes infrastructure-safe foundations before advanced AI workflows. The immediate target is to prove secure media handling, public/private Storage-Architecture separation, beauty product mapping, deterministic recommendation scoring, and explainable product recommendations.
+This implementation plan defines the work required to build, validate, deploy, and maintain the Phase 4 scope. The plan intentionally prioritizes infrastructure-safe foundations before advanced AI workflows. The immediate target is to prove secure media handling, public/private Storage-System-Architecture separation, beauty product mapping, deterministic recommendation scoring, and explainable product recommendations.
 
 ## 2. Project Objectives
 
@@ -46,7 +46,7 @@ Create a push-ready implementation path with clear acceptance criteria.
 ### 2.2 Technical Objectives
 
 ```text
-Implement S3-compatible Storage-Architecture with MinIO/AIStor as preferred self-hosted provider.
+Implement S3-compatible Storage-System-Architecture with MinIO/AIStor as preferred self-hosted provider.
 Separate public and private media buckets.
 Add backend-controlled upload, confirmation, and signed read flows.
 Persist media metadata in MySQL through Laravel migrations.
@@ -62,12 +62,12 @@ Update root and service documentation during implementation.
 
 | Area | Deliverables |
 |---|---|
-| Storage-Architecture | S3-compatible env variables, Laravel disks, public/private bucket design, media metadata table, upload-slot API, confirm API, signed download API, delete/discard flow |
+| Storage-System-Architecture | S3-compatible env variables, Laravel disks, public/private bucket design, media metadata table, upload-slot API, confirm API, signed download API, delete/discard flow |
 | Beauty intelligence | Product mapping model, concern/skin/tone/ingredient/avoid tags, scoring service, score versioning, recommendation records, reason/warning builders |
 | Frontend integration | Storefront recommendation cards, vendor/admin mapping support where practical, safe media flow integration points |
 | Backend Service-Map | Laravel controllers, Service-Map, policies, jobs, migrations, route documentation |
 | Infrastructure | MinIO/AIStor endpoint validation, bucket policy validation, Docker/Deployment environment alignment |
-| Documentation | Implementation plan package, API docs, Storage-Architecture docs, Changelog updates |
+| Documentation | Implementation plan package, API docs, Storage-System-Architecture docs, Changelog updates |
 
 ### 3.2 Out of Scope
 
@@ -92,7 +92,7 @@ The current service layout remains unchanged.
 Laravel remains the backend authority.
 MySQL remains the relational database.
 Redis remains available for cache, session, and future queues.
-S3-compatible object Storage-Architecture is available through MinIO/AIStor or compatible endpoint.
+S3-compatible object Storage-System-Architecture is available through MinIO/AIStor or compatible endpoint.
 Existing commerce package/data model can remain the commerce foundation.
 ```
 
@@ -101,7 +101,7 @@ Existing commerce package/data model can remain the commerce foundation.
 ```text
 Do not create `apps/web` or Prisma/Postgres implementation paths.
 Do not create backend business logic inside Next.js API Route-Inventory.
-Do not expose Storage-Architecture or provider credentials to frontend Service-Map.
+Do not expose Storage-System-Architecture or provider credentials to frontend Service-Map.
 Do not store raw media bytes in MySQL.
 Do not make private beauty/customer media public.
 Do not document planned features as current implementation.
@@ -114,18 +114,18 @@ Do not document planned features as current implementation.
 ```text
 storefront      -> backend-engine -> MySQL
 admin-panel     -> backend-engine -> Redis
-vendor-portal   -> backend-engine -> S3-compatible object Storage-Architecture
+vendor-portal   -> backend-engine -> S3-compatible object Storage-System-Architecture
 backend-engine  -> future external provider APIs
 ```
 
 ### 5.2 Target Backend Domains
 
 ```text
-backend-engine/app/Domains/Storage-Architecture/
+backend-engine/app/Domains/Storage-System-Architecture/
 backend-engine/app/Domains/Beauty/
 ```
 
-Storage-Architecture domain responsibilities:
+Storage-System-Architecture domain responsibilities:
 
 ```text
 bucket selection
@@ -154,8 +154,8 @@ Implementation will proceed in dependency order:
 
 ```text
 1. Repository verification and route inventory.
-2. Storage-Architecture environment and Laravel disk configuration.
-3. Media metadata and backend Storage-Architecture APIs.
+2. Storage-System-Architecture environment and Laravel disk configuration.
+3. Media metadata and backend Storage-System-Architecture APIs.
 4. Beauty product mapping data model.
 5. Recommendation scoring service.
 6. Storefront recommendation rendering.
@@ -171,9 +171,9 @@ This order prevents UI and AI work from being built on unsafe or incomplete medi
 | WBS ID | Workstream | Deliverables | Dependency |
 |---|---|---|---|
 | 1.0 | Repo and baseline verification | Current route list, deployed endpoint list, environment inventory | None |
-| 2.0 | Storage-Architecture configuration | Env vars, Laravel disks, bucket names, docs | 1.0 |
+| 2.0 | Storage-System-Architecture configuration | Env vars, Laravel disks, bucket names, docs | 1.0 |
 | 3.0 | Media metadata | Migration, model, statuses, ownership fields | 2.0 |
-| 4.0 | Storage-Architecture APIs | Upload slot, confirm, signed read, delete/discard | 3.0 |
+| 4.0 | Storage-System-Architecture APIs | Upload slot, confirm, signed read, delete/discard | 3.0 |
 | 5.0 | Beauty mappings | Migration, model, APIs, seed data | 1.0 |
 | 6.0 | Recommendation engine | Feature extraction, scoring, reasons, warnings, versioning | 5.0 |
 | 7.0 | Frontend integration | Storefront cards, vendor/admin mapping UI | 4.0, 6.0 |
@@ -202,7 +202,7 @@ No ambiguity about implementation paths.
 No accidental Prisma/Postgres/apps-web plan remains.
 ```
 
-### Phase 1: Storage-Architecture Foundation
+### Phase 1: Storage-System-Architecture Foundation
 
 Deliverables:
 
@@ -210,14 +210,14 @@ Deliverables:
 S3-compatible env variables.
 Laravel disks for public/private buckets.
 Bucket policy and CORS requirements.
-Storage-Architecture service interface.
+Storage-System-Architecture service interface.
 ```
 
 Exit criteria:
 
 ```text
 Backend can connect to S3-compatible endpoint.
-Public/private Storage-Architecture separation is configured.
+Public/private Storage-System-Architecture separation is configured.
 ```
 
 ### Phase 2: Media APIs
@@ -308,7 +308,7 @@ Indicative schedule for solo or small-team execution:
 Schedule risk buffer:
 
 ```text
-Add 20-30% buffer for Deployment, Storage-Architecture policy, and existing codebase integration issues.
+Add 20-30% buffer for Deployment, Storage-System-Architecture policy, and existing codebase integration issues.
 ```
 
 ## 10. Resource Allocation
@@ -316,7 +316,7 @@ Add 20-30% buffer for Deployment, Storage-Architecture policy, and existing code
 | Role | Allocation | Responsibility |
 |---|---:|---|
 | Product Owner | Part-time | Scope, acceptance, product value validation |
-| Backend Engineer | Primary | Laravel APIs, migrations, Storage-Architecture, recommendations |
+| Backend Engineer | Primary | Laravel APIs, migrations, Storage-System-Architecture, recommendations |
 | Frontend Engineer | Primary/part-time | Storefront/vendor/admin integration |
 | DevOps/Infrastructure | Part-time | S3/MinIO/AIStor, Deployment, env validation |
 | QA/Test Owner | Part-time | Test cases, regression, security validation |
@@ -325,7 +325,7 @@ Add 20-30% buffer for Deployment, Storage-Architecture policy, and existing code
 Solo execution order:
 
 ```text
-backend Storage-Architecture -> media APIs -> beauty mappings -> scoring -> storefront UI -> admin/vendor support -> validation/docs
+backend Storage-System-Architecture -> media APIs -> beauty mappings -> scoring -> storefront UI -> admin/vendor support -> validation/docs
 ```
 
 ## 11. Roles and Responsibilities
@@ -333,7 +333,7 @@ backend Storage-Architecture -> media APIs -> beauty mappings -> scoring -> stor
 | Area | Owner | Reviewer |
 |---|---|---|
 | System-Architecture | Lead Architect | Product Owner |
-| Storage-Architecture | Backend/DevOps | Security Reviewer |
+| Storage-System-Architecture | Backend/DevOps | Security Reviewer |
 | Database | Backend Engineer | Lead Architect |
 | Recommendation Logic | Backend Engineer | Product Owner |
 | Storefront UI | Frontend Engineer | Product Owner |
@@ -351,7 +351,7 @@ Required Service-Map:
 Laravel backend service.
 MySQL database.
 Redis service.
-S3-compatible Storage-Architecture endpoint.
+S3-compatible Storage-System-Architecture endpoint.
 Public assets bucket.
 Private beauty inputs bucket.
 Private beauty results bucket.
@@ -386,7 +386,7 @@ Document all new Route-Inventory and environment variables.
 Integration sequence:
 
 ```text
-Backend Storage-Architecture service -> Storage-Architecture APIs -> frontend upload client.
+Backend Storage-System-Architecture service -> Storage-System-Architecture APIs -> frontend upload client.
 Beauty mappings -> recommendation service -> storefront recommendation UI.
 Event endpoint -> product signal model -> future recompute flow.
 Admin/vendor screens -> backend mapping APIs.
@@ -400,7 +400,7 @@ admin-panel <-> backend-engine
 vendor-portal <-> backend-engine
 backend-engine <-> MySQL
 backend-engine <-> Redis
-backend-engine <-> S3-compatible Storage-Architecture
+backend-engine <-> S3-compatible Storage-System-Architecture
 ```
 
 ## 15. Testing and Validation Plan
@@ -429,7 +429,7 @@ Rollout pattern:
 
 ```text
 Deploy backend config and migrations.
-Validate Storage-Architecture endpoints and bucket access.
+Validate Storage-System-Architecture endpoints and bucket access.
 Deploy backend APIs.
 Deploy frontend recommendation UI behind safe fallback.
 Run staging smoke tests.
@@ -456,7 +456,7 @@ No sensitive data in logs.
 
 | Risk | Impact | Probability | Mitigation |
 |---|---|---:|---|
-| Storage-Architecture misconfiguration | Upload/read failures | Medium | Validate each disk and bucket separately |
+| Storage-System-Architecture misconfiguration | Upload/read failures | Medium | Validate each disk and bucket separately |
 | Private media exposure | High | Medium | Public/private bucket tests and policy review |
 | Incorrect repo implementation path | High | Medium | Enforce repo constraints and docs before coding |
 | Recommendation value weak | Medium | Medium | Use curated mappings, reasons, and warnings |
@@ -472,12 +472,12 @@ Minimum support checks:
 
 ```text
 backend API health
-Storage-Architecture endpoint health
+Storage-System-Architecture endpoint health
 upload failure rate
 media delete failure rate
 recommendation endpoint latency
 frontend error reports
-server logs for Storage-Architecture/provider failures
+server logs for Storage-System-Architecture/provider failures
 ```
 
 ## 20. Communication Plan
@@ -497,7 +497,7 @@ Change categories:
 ```text
 Minor: docs, copy, non-behavioral UI changes.
 Standard: API, UI, model, or config changes within approved scope.
-Major: System-Architecture, Storage-Architecture provider, auth, database ownership, Deployment topology changes.
+Major: System-Architecture, Storage-System-Architecture provider, auth, database ownership, Deployment topology changes.
 ```
 
 Major changes require:
@@ -517,7 +517,7 @@ Rollback plan review.
 | Laravel backend | Internal | Backend Engineer |
 | MySQL | Infrastructure | DevOps/Backend |
 | Redis | Infrastructure | DevOps/Backend |
-| S3-compatible Storage-Architecture | Infrastructure | DevOps |
+| S3-compatible Storage-System-Architecture | Infrastructure | DevOps |
 | MinIO/AIStor | Preferred provider | DevOps |
 | Storefront | Frontend | Frontend Engineer |
 | Admin Panel | Frontend | Frontend Engineer |
@@ -547,7 +547,7 @@ Expected cost areas:
 ```text
 server compute for backend/frontends
 MySQL and Redis resource usage
-S3-compatible Storage-Architecture disk usage
+S3-compatible Storage-System-Architecture disk usage
 Cloudflare/domain/HTTPS routing
 future provider API credits
 future monitoring/error tracking service
@@ -556,7 +556,7 @@ future monitoring/error tracking service
 Cost controls:
 
 ```text
-Use self-hosted MinIO/AIStor-compatible Storage-Architecture where appropriate.
+Use self-hosted MinIO/AIStor-compatible Storage-System-Architecture where appropriate.
 Set media retention policies.
 Avoid live AI calls in Phase 4.
 Use deterministic scoring before paid provider workflows.
@@ -571,7 +571,7 @@ Review agenda:
 
 ```text
 Compare delivered scope against acceptance checklist.
-Review Storage-Architecture security validation results.
+Review Storage-System-Architecture security validation results.
 Review recommendation output quality.
 Review Deployment incidents or blockers.
 Review docs accuracy.
@@ -591,7 +591,7 @@ updated Changelog
 ## 26. Final Acceptance Checklist
 
 ```text
-[ ] Backend Storage-Architecture config implemented.
+[ ] Backend Storage-System-Architecture config implemented.
 [ ] S3-compatible disks configured.
 [ ] Public/private bucket separation verified.
 [ ] Media metadata table added.

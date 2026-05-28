@@ -9,7 +9,7 @@
 
 - User photos are private
 - YouCam credentials are private
-- Storage-Architecture credentials are private
+- Storage-System-Architecture credentials are private
 - Settings JSON is private and not editable through public UI
 
 ## Route protection
