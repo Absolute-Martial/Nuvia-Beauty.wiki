@@ -1,5 +1,5 @@
 
-Current backend environment documentation for Phase 4.
+Current backend environment documentation through Phase 5.
 
 ## Core runtime variables
 
@@ -42,13 +42,13 @@ Current backend environment documentation for Phase 4.
 | `VENDOR_URL` | vendor portal URL | no |
 | `SANCTUM_STATEFUL_DOMAINS` | Sanctum browser domain list | no |
 
-## Phase 4 Storage-System-Architecture variables
+## Phase 4 Storage-Architecture variables
 
 Provider-neutral S3-compatible variables:
 
 | Variable | Purpose | Secret |
 |---|---|---|
-| `Storage-System-Architecture_DRIVER` | Storage-System-Architecture contract selector | no |
+| `Storage-Architecture_DRIVER` | Storage-Architecture contract selector | no |
 | `S3_PROVIDER` | provider label | no |
 | `S3_ENDPOINT` | S3-compatible endpoint | no |
 | `S3_REGION` | S3 region label | no |
@@ -85,7 +85,7 @@ FILESYSTEM_DISK=local
 FILESYSTEM_CLOUD=s3
 IMPORT_FILESYSTEM_DISK=local
 MEDIA_DISK=public
-Storage-System-Architecture_DRIVER=s3_compatible
+Storage-Architecture_DRIVER=s3_compatible
 S3_PROVIDER=minio_aistor
 S3_REGION=us-east-1
 S3_USE_PATH_STYLE_ENDPOINT=true
@@ -111,6 +111,28 @@ These values must remain backend-only:
 
 Do not place backend secrets in frontend `NEXT_PUBLIC_*` variables.
 
+## Phase 5 Perfect Corp variables
+
+| Variable | Purpose | Secret |
+|---|---|---|
+| `PERFECT_CORP_API_BASE_URL` | provider base URL | no |
+| `PERFECT_CORP_API_KEY` | provider API key | yes |
+| `PERFECT_CORP_API_BEARER_KEY` | provider bearer key | yes |
+| `PERFECT_CORP_ENABLED` | live provider toggle | no |
+| `PERFECT_CORP_DEMO_MODE` | demo-first mode toggle | no |
+| `PERFECT_CORP_TIMEOUT_SECONDS` | provider HTTP timeout | no |
+| `PERFECT_CORP_POLL_INTERVAL_SECONDS` | live poll delay | no |
+| `PERFECT_CORP_MAX_ATTEMPTS` | maximum live poll attempts | no |
+
+Safe Phase 5 default:
+
+```text
+PERFECT_CORP_ENABLED=false
+PERFECT_CORP_DEMO_MODE=true
+```
+
+Phase 5 uses backend-only Perfect Corp integration. The vendor frontend only receives normalized analysis summaries and recommendation output.
+
 ## Current runtime note
 
 For production bootstrap in `docker-compose.production.yml`, backend startup explicitly forces:
@@ -122,6 +144,13 @@ QUEUE_CONNECTION=sync
 ```
 
 This avoids the existing runtime dependency on PHP Redis extensions during migrations and early boot.
+
+## Queue worker note
+
+Phase 5 dispatches `CreatePerfectCorpAnalysisTask` and `PollPerfectCorpAnalysisTask`.
+
+- `QUEUE_CONNECTION=sync` is acceptable for local validation and demo mode.
+- async environments should run a queue worker before live Perfect Corp mode is enabled.
 
 ## Console-safe settings fallback
 

@@ -6,7 +6,7 @@ Current backend implementation flow for Phase 4.
 Protected logic remains:
 
 ```text
-frontend apps -> backend-engine -> MySQL / Redis / S3-compatible Storage-System-Architecture
+frontend apps -> backend-engine -> MySQL / Redis / S3-compatible Storage-Architecture
 ```
 
 Protected logic does not move into:
@@ -17,17 +17,17 @@ Protected logic does not move into:
 
 ## Current Phase 4 flows
 
-### Storage-System-Architecture upload flow
+### Storage-Architecture upload flow
 
 ```text
 Frontend request
-  -> POST /api/v1/Storage-System-Architecture/upload-slots
-  -> Storage-System-ArchitectureController
+  -> POST /api/v1/Storage-Architecture/upload-slots
+  -> Storage-ArchitectureController
   -> MediaAssetService
   -> beauty_media_assets pending row
-  -> S3CompatibleStorage-System-ArchitectureService presigned PUT URL
-  -> browser uploads directly to object Storage-System-Architecture
-  -> POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
+  -> S3CompatibleStorage-ArchitectureService presigned PUT URL
+  -> browser uploads directly to object Storage-Architecture
+  -> POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
   -> object existence check
   -> metadata status becomes confirmed
 ```
@@ -36,9 +36,9 @@ Frontend request
 
 ```text
 Frontend request
-  -> GET /api/v1/Storage-System-Architecture/media/{mediaId}/download-url
+  -> GET /api/v1/Storage-Architecture/media/{mediaId}/download-url
   -> MediaAssetPolicy authorization
-  -> S3CompatibleStorage-System-ArchitectureService presigned GET URL
+  -> S3CompatibleStorage-ArchitectureService presigned GET URL
   -> browser reads the object with short-lived access
 ```
 
@@ -81,13 +81,30 @@ Vendor starts consultation in vendor-portal
 
 ```text
 Vendor requests private upload slot
-  -> POST /api/v1/Storage-System-Architecture/upload-slots with purpose=beauty_input
-  -> browser uploads directly to S3-compatible Storage-System-Architecture
-  -> POST /api/v1/Storage-System-Architecture/media/{mediaId}/confirm
+  -> POST /api/v1/Storage-Architecture/upload-slots with purpose=beauty_input
+  -> browser uploads directly to S3-compatible Storage-Architecture
+  -> POST /api/v1/Storage-Architecture/media/{mediaId}/confirm
   -> POST /api/v1/beauty/sessions/{id}/attach-media
   -> BeautySession links primary media asset
-  -> placeholder BeautyAiTask and BeautyAnalysisResult rows move to pending
-  -> BeautySession enters analysis_pending state
+  -> BeautySession enters media_uploaded state
+```
+
+### Perfect Corp P0 analysis flow
+
+```text
+Vendor starts analysis for an attached consultation image
+  -> POST /api/v1/beauty/sessions/{id}/analysis/start
+  -> BeautySessionService validates seller access, media ownership, privacy, and quota state
+  -> BeautyAiTask row is created in queued state
+  -> BeautyAnalysisResult row is created in pending state
+  -> CreatePerfectCorpAnalysisTask is dispatched
+  -> in demo mode, no provider call is made
+  -> NormalizePerfectCorpResultService generates deterministic sample output
+  -> in live mode, PerfectCorpClient submits and polls provider task status
+  -> BeautyProfileSnapshot is created from normalized traits
+  -> BeautyRecommendation rows are regenerated from the updated snapshot
+  -> BeautySession enters analysis_completed state
+  -> GET /api/v1/beauty/analysis/{taskId}/status returns normalized summary only
 ```
 
 ### Seller consultation recommendation flow
@@ -99,8 +116,7 @@ Vendor requests recommendations for a session
   -> BeautyProductMapping query is restricted to the managed shop
   -> deterministic RecommendationScoringService ranks mapped products
   -> BeautyRecommendation rows are persisted with session_id = beauty_sessions.public_id
-  -> placeholder analysis result is marked completed
-  -> BeautySession enters analysis_completed state
+  -> recommendations can be refreshed after demo/live Perfect Corp normalization
 ```
 
 ### Save and discard flow
@@ -158,7 +174,7 @@ Customer opens product detail page
 
 Frontend security rule:
 
-- browser requests never receive Storage-System-Architecture credentials or provider secrets
+- browser requests never receive Storage-Architecture credentials or provider secrets
 
 ## Current admin and vendor support model
 

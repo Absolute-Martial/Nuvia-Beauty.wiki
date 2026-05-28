@@ -12,7 +12,7 @@ API runtime
 Business logic boundary
 Database access boundary
 Cache/session/queue integration point
-Storage-System-Architecture abstraction boundary
+Storage-Architecture abstraction boundary
 External provider integration boundary
 ```
 
@@ -22,7 +22,7 @@ Correct service boundary:
 frontend Service-Map -> backend-engine -> protected infrastructure
 ```
 
-Frontend Service-Map must not directly access MySQL, Redis, Storage-System-Architecture credentials, or provider API keys.
+Frontend Service-Map must not directly access MySQL, Redis, Storage-Architecture credentials, or provider API keys.
 
 ## Current runtime process
 
@@ -135,7 +135,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 
 Additional Route-Inventory may be registered by packages or service providers, especially through the local `marvel/shop` package. This document only records Route-Inventory visible directly in the app-level `Route-Inventory/api.php` file.
 
-## Current Storage-System-Architecture process
+## Current Storage-Architecture process
 
 Current Laravel filesystem disks:
 
@@ -158,7 +158,7 @@ Current status:
 - S3-compatible dependency exists through `league/flysystem-aws-s3-v3`.
 - Dedicated private S3-compatible disks are planned but not implemented yet.
 
-## Planned Storage-System-Architecture process
+## Planned Storage-Architecture process
 
 Planned protected upload flow:
 
@@ -167,7 +167,7 @@ Planned protected upload flow:
 2. Backend validates actor, file intent, MIME type, size, and ownership.
 3. Backend creates pending media metadata.
 4. Backend returns short-lived presigned upload URL.
-5. Browser uploads directly to S3-compatible Storage-System-Architecture.
+5. Browser uploads directly to S3-compatible Storage-Architecture.
 6. Browser confirms upload with backend.
 7. Backend verifies object metadata and marks media confirmed.
 ```
@@ -206,7 +206,7 @@ Protected provider orchestration should live in backend Service-Map/jobs.
 Correct flow:
 
 ```text
-frontend -> backend request -> quota/Storage-System-Architecture validation -> backend job -> provider API -> normalized result -> database -> frontend result endpoint
+frontend -> backend request -> quota/Storage-Architecture validation -> backend job -> provider API -> normalized result -> database -> frontend result endpoint
 ```
 
 Provider integration should not be called directly from browser code.
@@ -228,13 +228,13 @@ Controllers should stay thin.
 Preferred pattern:
 
 ```text
-Controller -> Request validation -> Service -> Repository/model/Storage-System-Architecture/provider layer -> Response DTO/resource
+Controller -> Request validation -> Service -> Repository/model/Storage-Architecture/provider layer -> Response DTO/resource
 ```
 
 Avoid:
 
 ```text
-Controller directly performs Storage-System-Architecture/provider/database orchestration
+Controller directly performs Storage-Architecture/provider/database orchestration
 ```
 
 ## Feature classification labels
@@ -270,5 +270,5 @@ For new backend features:
 2. Keep secrets backend-only.
 3. Add route documentation when Route-Inventory are added.
 4. Add database documentation when migrations are added.
-5. Add Storage-System-Architecture documentation when disks, buckets, or media flows change.
+5. Add Storage-Architecture documentation when disks, buckets, or media flows change.
 6. Add queue documentation when jobs, retries, or workers are added.

@@ -47,7 +47,7 @@ Future seller features should be documented here only after implementation or cl
 Potential planned areas:
 
 ```text
-Storage-System-Architecture health view
+Storage-Architecture health view
 provider mode control
 failed task list
 quota overview
@@ -63,10 +63,10 @@ Current vendor-facing position:
 - vendor product edit screens can view and save beauty mapping tags for owned products
 - vendor beauty mapping status now distinguishes `missing mapping`, `partial mapping`, and `ready for recommendation`
 - backend ownership checks still gate `/api/v1/beauty/product-mappings`
-- no Storage-System-Architecture credentials, media secrets, or provider logic are exposed to the vendor frontend
+- no Storage-Architecture credentials, media secrets, or provider logic are exposed to the vendor frontend
 - advanced moderation, approval, or seller scoring workflows remain out of scope for this phase
 
-Phase 4 also now ships a seller consultation foundation page at `/beauty/consultations`.
+The seller consultation page at `/beauty/consultations` now includes the Phase 5 Perfect Corp P0 demo-first analysis flow.
 
 Current consultation flow:
 
@@ -77,7 +77,9 @@ Vendor opens Beauty consultations
   -> captures structured profile tags and notes
   -> creates consultation session through backend-engine
   -> uploads a private beauty input image or attaches an existing media asset
-  -> requests deterministic recommendations for the session
+  -> starts backend-only Perfect Corp demo analysis
+  -> polls task status until normalized result is available
+  -> reviews refreshed recommendations for the updated consultation snapshot
   -> saves or discards the session
 ```
 
@@ -85,9 +87,10 @@ Current vendor consultation guardrails:
 
 - consultation sessions are scoped to managed shops only
 - returning-customer mode uses existing customer lookup where available
-- uploaded consultation media stays in backend-managed private Storage-System-Architecture
-- provider tasks/results are placeholders only in this phase
-- no analytics dashboard or Perfect Corp runtime integration is exposed yet
+- uploaded consultation media stays in backend-managed private Storage-Architecture
+- Perfect Corp keys remain backend-only and are never exposed in browser traffic
+- frontend receives normalized analysis summaries only, never raw provider payloads
+- live provider mode stays gated behind backend credentials and queue-worker readiness
 
 ## Maintenance rule
 
